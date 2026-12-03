@@ -94,7 +94,7 @@ Linux 命令看起来像密码，其实 **90% 都是英语单词的缩写**。�
 
 ### 2. 用 `gcc` 编译并运行
 
-`gcc` = **G**NU **C**ompiler **C**ollection（C 语言编译器）
+`gcc` = **G**NU **C**ompiler **C**ollection（GNU 编译器套件，常用于编译 C 语言）
 
 ```bash
 gcc -Wall -g hello.c -o hello && ./hello
@@ -104,7 +104,7 @@ gcc -Wall -g hello.c -o hello && ./hello
 
 | 写法 | 英文原意 | 作用 |
 | --- | --- | --- |
-| `-Wall` | **W**arnings **all**（全部警告） | 让编译器把代码里容易出 Bug 的隐患提醒你 |
+| `-Wall` | **W**arnings **all**（常用警告） | 开启大部分常见警告（名字虽带 `all`，但实际只开最常用的一批，更严格可再加 `-Wextra`），提前提醒潜在 Bug |
 | `-g` | debu**g**（调试） | 把调试信息塞进程序，以后查错用得上 |
 | `-o hello` | `-o` = **o**utput（输出） | 给生成的可执行文件起名叫 `hello`（**千万别把 `-o` 后面写成源码名 `hello.c`，会覆盖源码**） |
 | `&&` | **AND**（并且） | 前面编译成功，紧接着自动运行后面的程序 |
