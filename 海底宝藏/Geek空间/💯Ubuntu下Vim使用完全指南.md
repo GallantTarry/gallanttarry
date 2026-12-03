@@ -43,7 +43,7 @@ vim --version | head -n 3
 ## 三、重点专项：粘贴外部代码与 `:set paste`（防缩进阶梯错乱）
 
 ### 1. 为什么直接粘贴代码有时会乱成一团？
-在老旧 SSH 客户端或未启用粘贴保护的终端里，如果你开启了自动缩进（`autoindent` / `smartindent`），从 Windows 复制一段带缩进的 C 代码切到终端粘贴时：
+在老旧 SSH 客户端或未启用粘贴保护的终端里，如果你开启了自动缩进（`autoindent` / `cindent` / `smartindent`），从 Windows 复制一段带缩进的 C 代码切到终端粘贴时：
 - 终端会把剪贴板里的字符**模拟成你用极快的手速一个字一个字敲进去**；
 - 每遇到一个回车，Vim 以为你要换行写新代码，就会**在原本的空格上再叠加一层缩进**；
 - 最终一段 20 行的代码每一行都比上一行更靠右，如果第一行是 `//` 注释，后面所有行还可能全部变成 `//` 注释！
@@ -72,7 +72,7 @@ vim --version | head -n 3
 - **方案 A：绑一个一键开关热键（常连老旧 SSH 服务器推荐）**
   在 `~/.vimrc` 中加入一行 `set pastetoggle=<F2>`。以后要粘贴前：**`i` → 按一下 `F2` → 粘贴 → 再按一下 `F2`**，不用每次手敲 `:set paste`。
 - **方案 B：超长代码直接走外部文件流（WSL2 极速法）**
-  如果代码很长，不想走终端粘贴流，在 Ubuntu 终端里可以直接运行 `cat > main.c` 回车，粘贴完按 `Ctrl+D` 结束，或者在 Windows 资源管理器直接编辑。
+  如果代码很长，不想走终端粘贴流，在 Ubuntu 终端里可以直接运行 `cat > main.c` 回车，粘贴完**先按回车换行再按 `Ctrl+D`**（若最后一行末尾没有换行符，连按两次 `Ctrl+D`）结束写入，或者在 Windows 资源管理器直接编辑。
 
 ---
 
@@ -104,7 +104,7 @@ vim --version | head -n 3
 | `:set expandtab` | `:set noexpandtab` | 按 `Tab` 键时自动转成空格（写 C/Python 推荐开启） |
 | `:set noexpandtab` | — | **写 `Makefile` 必开！** 强制保留真 `Tab`（`0x09`），否则 `make` 会报错 `missing separator` |
 | `:set autoindent` | `:set noautoindent` | 新起一行时继承上一行的缩进 |
-| `:set smartindent` | `:set nosmartindent` | C 语言风格智能缩进（遇到 `{` 回车自动多缩一级） |
+| `:set cindent` / `:set smartindent` | `:set nocindent` | C 语言智能缩进（遇到 `{` 回车自动多缩一级；永久配置建议只对 C/C++ 开启 `cindent`，避免写 Shell/Python 时 `#` 注释被强行顶格） |
 
 ### 4. 搜索体验类
 | 指令 | 关闭 / 配合 | 作用说明 |
@@ -132,7 +132,7 @@ vim --version | head -n 3
 | 按键 | 作用 | 记忆技巧 |
 | :--- | :--- | :--- |
 | `h` / `j` / `k` / `l` | 左 / 下 / 上 / 右 | 方向键也能用，熟练后不用手离开主键盘区 |
-| `0` / `^` / `$` | 行首（第1列） / 第一个非空字符 / 行尾 | `$` 在正则里也是行尾 |
+| `0` / `^` / `$` | 行首（第 1 列） / 第一个非空字符 / 行尾 | `$` 在正则里也是行尾 |
 | `w` / `b` | 跳到下个单词开头 / 上个单词开头 | **w**ord / **b**ack |
 | `gg` / `G` | 文件第 1 行 / 文件最后一行 | — |
 | `25G` 或 `:25` | 精准跳转到第 25 行 | — |
@@ -168,12 +168,14 @@ vim --version | head -n 3
 
 ### 5. 可视模式：C 代码批量注释 / 取消注释（必学绝招）
 想一口气给第 10～15 行 C 代码加上 `// ` 注释：
-1. 光标移到第 10 行行首，按 **`Ctrl + v`** 进入**列块可视模式**（`VISUAL BLOCK`）。
+1. 光标移到第 10 行行首，按 **`Ctrl + v`** 进入**列块可视模式**（左下角显示 `-- VISUAL BLOCK --`）。
 2. 按 `j`（或向下方向键）选到第 15 行行首。
 3. 按大写 **`I`**（Shift + i），输入 **`// `**（斜杠加空格）。
 4. 按一下 **`Esc`**，等半秒——所有选中行瞬间同时加上 `// `！
 
 **批量取消注释**：`Ctrl + v` 选中前面几列 `// ` → 按 `d` 或 `x` 一键删除。
+
+> **Windows Terminal 防坑提示**：如果你按 `Ctrl + v` 没进入 `-- VISUAL BLOCK --`，反而直接把剪贴板内容粘贴进来了，这是因为 Windows Terminal 默认把 `Ctrl + V` 也绑定为了“粘贴”。打开 Windows Terminal「设置 → 操作（快捷键）」，删除 `Ctrl + V` 的粘贴绑定（只保留 `Ctrl + Shift + V` 粘贴）即可恢复正常。
 
 ---
 
@@ -191,7 +193,7 @@ Vim 默认在执行 `:!` 外部命令前**不会自动保存缓冲区**（若漏
 ### 2. 一键生成 C 语言专用 `~/.vimrc` 配置文件
 > **注意**：首次配置可直接整段复制执行（第一行会自动把已有的 `~/.vimrc` 备份为 `~/.vimrc.bak`）。如果你原本已有自定义 `.vimrc`、只想挑其中几项（如 `F2` 粘贴开关），请用 `vim ~/.vimrc` 打开原文件按需追加，不要直接整段覆盖。
 
-在 Ubuntu 终端执行下面整段命令，即可生成一份干净、无插件依赖、兼顾 C 语言与 `Makefile` 的黄金配置：
+在 Ubuntu 终端执行下面整段命令，即可生成一份干净、无插件依赖、兼顾 C 语言、Shell/Python 脚本与 `Makefile` 的黄金配置：
 
 ```bash
 [ -f ~/.vimrc ] && cp ~/.vimrc ~/.vimrc.bak && echo "已将原配置备份至 ~/.vimrc.bak"
@@ -201,7 +203,7 @@ set nocompatible
 set encoding=utf-8
 set fileencodings=ucs-bom,utf-8,gbk,cp936,latin1
 syntax on
-filetype on                 " 显式开启文件类型检测（确保下方 Makefile 规则稳定生效）
+filetype plugin indent on   " 按文件类型自动加载对应缩进与规则（兼顾 C / Shell / Python / Makefile）
 
 " === 界面显示 ===
 set number                  " 显示行号
@@ -210,13 +212,13 @@ set showcmd                 " 右下角显示正在输入的命令
 set ruler                   " 显示光标行列坐标
 set scrolloff=5             " 上下滚动预留 5 行视野
 
-" === C 语言友好缩进 ===
+" === 通用与 C 语言友好缩进 ===
 set tabstop=4
 set shiftwidth=4
 set softtabstop=4
 set expandtab               " Tab 转 4 空格
 set autoindent
-set smartindent
+autocmd FileType c,cpp setlocal cindent   " 仅对 C/C++ 启用更精准的 cindent（避免误伤 Shell/Python 的 # 注释）
 
 " === 关键防坑：Makefile 必须用真实 Tab ===
 autocmd FileType make setlocal noexpandtab tabstop=4 shiftwidth=4
@@ -241,19 +243,22 @@ EOF
 
 ---
 
-## 七、Ubuntu 终端使用 Vim 的 5 个常见坑
+## 七、Ubuntu 终端使用 Vim 的 6 个常见坑
 
 1. **按了 `Ctrl + S` 习惯性想保存，结果屏幕彻底卡死**
     - **原因**：`Ctrl + S` 在 Linux 终端里是“暂停屏幕输出（XOFF）”，不是保存！
     - **急救**：按 **`Ctrl + Q`** 立刻恢复正常。
-2. **输入法是中文时，按 `Esc` 退不回普通模式，按键还打出拼音或中文冒号**
+2. **按 `Ctrl + V` 想进列块可视模式批量注释，结果把剪贴板粘贴进来了**
+    - **原因**：Windows Terminal 默认把 `Ctrl + V` 绑定为了“粘贴”，按键在到达 Vim 前就被终端窗口拦截了。
+    - **处理**：打开 Windows Terminal「设置 → 操作（快捷键）」，找到绑定到 `Ctrl + V` 的“粘贴”项并将其删除（保留 `Ctrl + Shift + V` 负责粘贴），保存后 `Ctrl + v` 就能正常传给 Vim 进入 `-- VISUAL BLOCK --`。
+3. **输入法是中文时，按 `Esc` 退不回普通模式，按键还打出拼音或中文冒号**
     - **原因**：中文输入法拦截了按键（有候选词时 `Esc` 会先取消拼音框；退回普通模式后，中文状态下按 `j`/`k`、`:wq` 仍会触发拼音输入）。
     - **处理**：养成**写完中文注释立刻切回英文输入法**再操作 Vim 的习惯；另外，英文状态下也可以用 **`Ctrl + [`** 替代左上角较远的 `Esc` 键（手不用离开主键盘区，效果完全等同 `Esc`，但注意它不会帮你切换输入法）。
-3. **打开文件突然提示 `Found a swap file by the name ".main.c.swp"`**
+4. **打开文件突然提示 `Found a swap file by the name ".main.c.swp"`**
     - **原因**：上次写到一半终端直接关掉了（或另一个窗口正开着这个文件）。
     - **处理**：确认没有其他窗口正在编辑后，如果上次有未保存内容先选 `(R)ecover` 恢复再保存，最后删除隐藏的 `.swp` 缓存文件（如 `rm .main.c.swp`），或者在提示界面按 `(D)elete it`。
-4. **开启 `set mouse=a` 后，鼠标左键拖不出终端复制、右键弹不出粘贴**
+5. **开启 `set mouse=a` 后，鼠标左键拖不出终端复制、右键弹不出粘贴**
     - **原因**：鼠标事件被 Vim 接管了（用来点光标定位）。
     - **处理**：在 Windows Terminal 里**按住 `Shift` 键再拖动或右键**，就能强制使用终端原生复制/粘贴；或直接按 **`Ctrl + Shift + V`** 粘贴（若遇到缩进错乱可按 `F2` 或用 `:set paste` 重贴）。
-5. **从 Windows 粘过去的文件编译报 `stray '\'` 或结尾多出 `^M`**
+6. **从 Windows 粘过去的文件编译报 `stray '\'` 或结尾多出 `^M`**
     - **处理**：在 Vim 里输入 `:set ff=unix` 回车，再 `:wq` 保存即可彻底转为 Linux 换行符。
