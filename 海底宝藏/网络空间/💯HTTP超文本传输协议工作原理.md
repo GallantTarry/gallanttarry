@@ -75,9 +75,9 @@ https://www.example.com:443/videos/tech?page=2&sort=hot#comment-88
 
 拿到 IP 后，你的电脑操作系统开始向服务器的 `443` 端口拨号：
 * **先确认线路畅通（TCP 三次握手）**：
-  * 你的电脑：“喂，听得到吗？我想连你。”（`SYN`）
-  * 远端服务器：“听得到！我也准备好了，你听得到我吗？”（`SYN + ACK`）
-  * 你的电脑：“听得清清楚楚，专线接通！”（`ACK`）
+    * 你的电脑：“喂，听得到吗？我想连你。”（`SYN`）
+    * 远端服务器：“听得到！我也准备好了，你听得到我吗？”（`SYN + ACK`）
+    * 你的电脑：“听得清清楚楚，专线接通！”（`ACK`）
 * **再核验身份证并商定密码锁（TLS 握手）**：
   现在绝大多数网站都是 `https://`。连接刚接通，服务器就会亮出权威机构颁发的**数字证书**（浏览器地址栏那把“小锁”就是验明正身的标志），双方在几十毫秒内协商出一把**只有你这台电脑和这台服务器知道的临时对称密钥**。接下来网线里跑的所有 HTTP 内容，全都会锁进这只防弹箱里传输。（如果是新一代 **HTTP/3**，则直接基于 UDP 的 QUIC 协议把“连线握手”和“加密上锁”合二为一，速度更快。）
 
@@ -127,13 +127,13 @@ https://www.example.com:443/videos/tech?page=2&sort=hot#comment-88
 
 ```http
 POST /api/comments HTTP/1.1
-Host: www.example.com
+Host: [www.example.com](https://www.example.com)
 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0
 Accept: application/json, text/plain, */*
 Accept-Encoding: gzip, deflate, br, zstd
 Accept-Language: zh-CN,zh;q=0.9,en;q=0.8
-Origin: https://www.example.com
-Referer: https://www.example.com/posts/1024
+Origin: [https://www.example.com](https://www.example.com)
+Referer: [https://www.example.com/posts/1024](https://www.example.com/posts/1024)
 Cookie: session_id=9f8e7d6c5b4a
 Content-Type: application/json; charset=utf-8
 Content-Length: 30
@@ -159,24 +159,24 @@ Content-Length: 30
   因为租用云服务器很贵，很多个人站长或大公司会把几十个不同域名的网站部署在**同一台物理服务器（同一个 IP）**上。门口的网关必须看一眼 `Host` 写的是哪个域名，才知道你到底想访问这栋写字楼里的哪家公司。在 `HTTP/1.1` 中，只要漏掉这一行，服务器当场翻脸回你 `400 Bad Request`。
 * **`User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)...`（你电脑的自我介绍）**
   简称 `UA`。浏览器向服务器自报家门：“嗨，我主人正用着 64 位 Windows 10/11 电脑上的 Chrome 浏览器访问你！”
-  * **电脑日常体验**：为什么你在电脑上输入软件官网，网页下载按钮自动推荐 `.exe` Windows 安装包；换台 MacBook 打开同一个网址，按钮自动变成了 `.dmg` 苹果安装包？为什么同一个网址在电脑上是宽屏排版，在手机上是竖屏触控版？很多时候就是靠读取这行 `User-Agent` 实现的！（注：浏览器插件可以轻易修改伪装它，比如早期平板电脑常把 UA 伪装成台式机来强开电脑版网页。）
+    * **电脑日常体验**：为什么你在电脑上输入软件官网，网页下载按钮自动推荐 `.exe` Windows 安装包；换台 MacBook 打开同一个网址，按钮自动变成了 `.dmg` 苹果安装包？为什么同一个网址在电脑上是宽屏排版，在手机上是竖屏触控版？很多时候就是靠读取这行 `User-Agent` 实现的！（注：浏览器插件可以轻易修改伪装它，比如早期平板电脑常把 UA 伪装成台式机来强开电脑版网页。）
 * **`Accept` / `Accept-Encoding` / `Accept-Language`（你电脑的口味偏好单）**
-  * `Accept-Language: zh-CN...`：告诉跨国网站（比如 GitHub、Steam 官网）“我电脑系统首选简体中文，如果你们有中文版页面请优先发中文给我”。
-  * `Accept-Encoding: gzip, br, zstd`：**省流量大功臣**！浏览器告诉服务器：“我电脑内置了解压缩引擎，你可以先把几十 KB 的网页文本压成只有几 KB 的 `br`（Brotli）或 `gzip` 压缩包再发过来，我收到自己解压！”这直接帮全世界的网线省下了约 70% 的文本体积。
+    * `Accept-Language: zh-CN...`：告诉跨国网站（比如 GitHub、Steam 官网）“我电脑系统首选简体中文，如果你们有中文版页面请优先发中文给我”。
+    * `Accept-Encoding: gzip, br, zstd`：**省流量大功臣**！浏览器告诉服务器：“我电脑内置了解压缩引擎，你可以先把几十 KB 的网页文本压成只有几 KB 的 `br`（Brotli）或 `gzip` 压缩包再发过来，我收到自己解压！”这直接帮全世界的网线省下了约 70% 的文本体积。
 * **`Origin` 与 `Referer`（我是从哪儿点过来的？）**
   `Referer` 记录了你是从哪一个具体页面（`/posts/1024`）点击链接或发起请求的（注：当年制定标准的工程师拼写漏了个字母 `r`，本应是 `Referrer`，结果将错就错成了延续三十年的互联网历史活化石）。
-  * **电脑日常体验 1（图片防盗链）**：你有没有在逛某些论坛或个人博客时，看到本该显示图片的地方裂开了，变成一张写着**「此图片来自某某平台，未经允许不可引用」**的红叉图？那就是对方服务器检查了 HTTP 请求头里的 `Referer`——发现你的浏览器不是在他们自家网站看图，而是在别人的网页里白嫖他们的服务器带宽，于是当场拒绝发图！
-  * **电脑日常体验 2（浏览器跨域保护 CORS）**：为了防止你误点钓鱼网站时，钓鱼网站的恶意脚本偷偷借用你电脑里的银行 `Cookie` 向银行服务器发转账请求，浏览器有一条铁律叫**同源策略**——只要 `Origin`（当前网页所在的域名）和目标接口域名不一致，且目标服务器没明确在响应头里盖章说“允许它访问”（`Access-Control-Allow-Origin`），浏览器就会直接把返回结果拦腰掐断！
+    * **电脑日常体验 1（图片防盗链）**：你有没有在逛某些论坛或个人博客时，看到本该显示图片的地方裂开了，变成一张写着**「此图片来自某某平台，未经允许不可引用」**的红叉图？那就是对方服务器检查了 HTTP 请求头里的 `Referer`——发现你的浏览器不是在他们自家网站看图，而是在别人的网页里白嫖他们的服务器带宽，于是当场拒绝发图！
+    * **电脑日常体验 2（浏览器跨域保护 CORS）**：为了防止你误点钓鱼网站时，钓鱼网站的恶意脚本偷偷借用你电脑里的银行 `Cookie` 向银行服务器发转账请求，浏览器有一条铁律叫**同源策略**——只要 `Origin`（当前网页所在的域名）和目标接口域名不一致，且目标服务器没明确在响应头里盖章说“允许它访问”（`Access-Control-Allow-Origin`），浏览器就会直接把返回结果拦腰掐断！
 * **`Cookie: session_id=9f8e7d6c5b4a`（你兜里的电子会员卡）**
   浏览器自动从本机保险柜里掏出这家网站上次发给你的登录凭证贴在信封上，服务器一看卡号就知道你是哪位老熟人了。
 * **`Content-Type` 与 `Content-Length`（拆箱说明书与精确电子秤）**
   只要信封里面装了实体货物（请求体 Body），这两兄弟就必须出场：
-  * **`Content-Type`（货物类型）**：告诉服务器箱子里装的是什么格式。你在电脑上操作时最常触发三种：
-    1. `application/json`：现代网页最爱用的结构化 JSON 文本（如发评论、异步局部刷新）；
-    2. `application/x-www-form-urlencoded`：传统老式网页表单（把 `user=zhangsan&age=20` 拼成一串发过去）；
-    3. `multipart/form-data`：**当你在电脑上点击「上传头像 / 发送本地文件附件」时必用**！因为图片、PDF 是原始二进制字节，没法直接塞进普通单层文本里，浏览器就会用一串特殊的分隔符（Boundary）把文件二进制块和表单文字分仓打包。
-  * **`Content-Length: 30`（精确到字节的净重）**：在 UTF-8 编码下，英文字母、数字和英文标点各占 `1` 个字节，而**一个常用汉字占 `3` 个字节**。你可以亲自数一数 `{"text": "写得真清楚！"}`：英文符号与字母共 12 个字节 + 6 个中文字符（含中文感叹号）× 3 = 18 个字节，加起来**分毫不差正好是 `30` 个字节**！
-  * **为什么要算得这么死？** 因为底层的 TCP 传输就像一根源源不断流淌的自来水管（字节流），水滴之间没有天然隔板。如果同一根连接管道里紧挨着发了两条请求，服务器全靠盯着 `Content-Length: 30` 这个数字，数够 30 个字节就咔嚓一刀切下来作为第一封信的正文；要是数字报错写成 `35`，服务器数完 30 个字节后就会傻傻死等并不存在的后 5 个字节，你电脑浏览器上的加载小圆圈就会一直转到超时报错！
+    * **`Content-Type`（货物类型）**：告诉服务器箱子里装的是什么格式。你在电脑上操作时最常触发三种：
+        1. `application/json`：现代网页最爱用的结构化 JSON 文本（如发评论、异步局部刷新）；
+        2. `application/x-www-form-urlencoded`：传统老式网页表单（把 `user=zhangsan&age=20` 拼成一串发过去）；
+        3. `multipart/form-data`：**当你在电脑上点击「上传头像 / 发送本地文件附件」时必用**！因为图片、PDF 是原始二进制字节，没法直接塞进普通单层文本里，浏览器就会用一串特殊的分隔符（Boundary）把文件二进制块和表单文字分仓打包。
+    * **`Content-Length: 30`（精确到字节的净重）**：在 UTF-8 编码下，英文字母、数字和英文标点各占 `1` 个字节，而**一个常用汉字占 `3` 个字节**。你可以亲自数一数 `{"text": "写得真清楚！"}`：英文符号与字母共 12 个字节 + 6 个中文字符（含中文感叹号）× 3 = 18 个字节，加起来**分毫不差正好是 `30` 个字节**！
+    * **为什么要算得这么死？** 因为底层的 TCP 传输就像一根源源不断流淌的自来水管（字节流），水滴之间没有天然隔板。如果同一根连接管道里紧挨着发了两条请求，服务器全靠盯着 `Content-Length: 30` 这个数字，数够 30 个字节就咔嚓一刀切下来作为第一封信的正文；要是数字报错写成 `35`，服务器数完 30 个字节后就会傻傻死等并不存在的后 5 个字节，你电脑浏览器上的加载小圆圈就会一直转到超时报错！
 
 #### 3. 夹在中间的那一行：不可见的物理空行（`\r\n` 分界结界）
 在 `Content-Length: 30` 下方，有一行看似什么都没写的空白行。
@@ -207,11 +207,11 @@ Cache-Control: no-store
 同样是清爽的四段式：
 1. **状态行（`HTTP/1.1 201 Created`）**：先报协议版本，紧接着甩出灵魂暗号 **`201`**（代表你提交的新评论已在服务器成功创建），后面跟着人类好读的简短解释 `Created`。
 2. **响应头 Headers**：
-   * `Content-Type: application/json; charset=utf-8`：告诉你的浏览器，“我回传的是 JSON 数据，请用 `UTF-8` 字符集解码显示汉字”。
-     > 💡 **怀旧排障：为什么十几年前浏览一些老网站，电脑屏幕上经常蹦出满屏「锟斤拷」或「烫烫烫」乱码？**
-     > 真相就在这个 `charset` 上！早年国内不少老服务器用的是 `GBK` 中文编码，但如果服务器忘了在响应头的 `Content-Type` 里写明 `charset=gbk`，你的浏览器误拿国际通用的 `UTF-8` 密码本去硬翻译，汉字字节对不上号，就会成片变成黑色的问号菱形（乱码占位符），再经二次转码就成了著名的「锟斤拷」！如今全球统一标配 `UTF-8`，这种乱码才几乎绝迹。
-   * `Content-Length: 54`：上面那行未压缩的 JSON 正文（36 个英文字符与符号 + 6 个三字节汉字 = `54` 字节）的精确长度。如果回传的是几百 KB 的长网页，服务器还会额外加上 `Content-Encoding: br`（或 `gzip`）先把正文压成二进制压缩包再发，此时 `Content-Length` 填的就是压缩后的字节数，浏览器收到后先解压再渲染。
-   * `Cache-Control: no-store`：叮嘱浏览器这份动态提交结果不要缓存。
+    * `Content-Type: application/json; charset=utf-8`：告诉你的浏览器，“我回传的是 JSON 数据，请用 `UTF-8` 字符集解码显示汉字”。
+      > 💡 **怀旧排障：为什么十几年前浏览一些老网站，电脑屏幕上经常蹦出满屏「锟斤拷」或黑色问号「」乱码？**
+      > 真相就在这个 `charset` 上！早年国内不少老服务器用的是 `GBK` 中文编码，但如果服务器忘了在响应头的 `Content-Type` 里写明 `charset=gbk`，你的浏览器误拿国际通用的 `UTF-8` 密码本去硬翻译，汉字字节对不上号，就会成片变成黑色的问号菱形 ``（UTF-8 字节为 `EF BF BD`）；若再被按 `GBK` 二次解码，两两拼接就成了著名的「锟斤拷」！（顺带一提，常被拿来和「锟斤拷」并称的「烫烫烫」其实并不是网页编码问题，而是 Windows 下 VC++ 调试模式用 `0xCC` 填充未初始化栈内存后按 `GBK` 输出的结果。）如今全球统一标配 `UTF-8`，网页编码乱码才几乎绝迹。
+    * `Content-Length: 54`：上面那行未压缩的 JSON 正文（36 个英文字符与符号 + 6 个三字节汉字 = `54` 字节）的精确长度。如果回传的是几百 KB 的长网页，服务器还会额外加上 `Content-Encoding: br`（或 `gzip`）先把正文压成二进制压缩包再发，此时 `Content-Length` 填的就是压缩后的字节数，浏览器收到后先解压再渲染。
+    * `Cache-Control: no-store`：叮嘱浏览器这份动态提交结果不要缓存。
 3. **物理空行（`\r\n`）**：同样用一道空行把回执单与货物隔开。
 4. **响应体 Body**：你的浏览器脚本拿到这段 JSON 后，无需刷新整张网页，直接在评论区最上方优雅地插入了你刚发的那句话！
 
@@ -306,8 +306,8 @@ Range: bytes=104857600-106954751
 只要看到 **`4` 开头**，说明对面服务器活得好好的，但**你这边发过去的请求不合规矩或不够资格**：
 * **`400 Bad Request`**：请求格式写歪了、必填项漏了，服务器没法拆包理解。
 * **`401 Unauthorized` vs `403 Forbidden`（最容易混的一对双胞胎！）**：
-  * **`401`（没刷门禁卡 · 请先登录）**：服务器还不认识你是谁（没带登录凭证，或者登录过期失效了），只要你去重新登录刷一下卡就能解决。
-  * **`403`（刷了卡但级别不够 · 禁止入内）**：服务器认出了你是普通用户张三，但你强行点进了后台管理员页面、点开了付费会员专享内容，或者你的 IP 触发了防火墙防盗链——**再怎么刷新重登也没用，因为权限不够**！
+    * **`401`（没刷门禁卡 · 请先登录）**：服务器还不认识你是谁（没带登录凭证，或者登录过期失效了），只要你去重新登录刷一下卡就能解决。
+    * **`403`（刷了卡但级别不够 · 禁止入内）**：服务器认出了你是普通用户张三，但你强行点进了后台管理员页面、点开了付费会员专享内容，或者你的 IP 触发了防火墙防盗链——**再怎么刷新重登也没用，因为权限不够**！
 * **`404 Not Found`**：全地球网民最眼熟的数字。要么你在地址栏把网址字母敲错了，要么作者已经把那篇文章/视频删掉了，服务器上压根没这件货。
 * **`413 Content Too Large`**：你在网页上传身份证照片或附件，网站规定最大 5MB，你塞了一张 25MB 的相机原图，被当场拒收。
 * **`429 Too Many Requests`**：抢演唱会门票或刷页面时你疯狂连点鼠标（或者开了抢票脚本），触发了网站的防刷限流保护，屏幕提示“您的操作过于频繁，请稍后再试”。
@@ -852,6 +852,7 @@ body.theme-light .tk-http {
     var bodyLen = utf8Bytes(rawBody);
     var showCrlf = elCrlf.checked;
     var ctype = extra === 'wrongtype' ? 'text/plain' : 'application/json; charset=utf-8';
+    var isVideoPath = path === '/video/ep1.mp4' || path === '/vip/4k-cinema';
 
     elBody.disabled = !hasBody;
     elBody.style.opacity = hasBody ? '1' : '0.45';
@@ -910,15 +911,31 @@ body.theme-light .tk-http {
       resBody = '';
       screenMsg = '⚡ 电脑屏幕瞬间秒开（304 协商缓存命中）：服务器确认网页一个字都没改，省去正文传输，直接读取你电脑本地缓存！';
       logs.push({ cls: 'tk-http-log-ok', text: '③ [缓存管家] 对比 If-None-Match 指纹一致 → 只回空身 304，省下 100% 正文流量！' });
-    } else if (method === 'GET' && (extra === 'range' || path === '/video/ep1.mp4')) {
-      code = 206; phrase = 'Partial Content';
+    } else if (method === 'GET' && extra === 'range') {
+      if (isVideoPath) {
+        code = 206; phrase = 'Partial Content';
+        resHeaders.push(['Accept-Ranges', 'bytes']);
+        resHeaders.push(['Content-Range', 'bytes 10485760-12582911/524288000']);
+        resHeaders.push(['Content-Type', 'video/mp4']);
+        resHeaders.push(['Content-Length', '2097152']);
+        resBody = '[此处为 2MB 视频二进制切片流，无需下载整部 500MB 视频即可在播放器立即开播]';
+        screenMsg = '🎬 视频播放器立即从第 15 分钟起播（206 分段拉取）：只下载你拖动进度条所在的那 2MB 切片！';
+        logs.push({ cls: 'tk-http-log-ok', text: '③ [媒体服务] 检测到 Range 头，切下第 10MB~12MB 片段返回 206，支持进度条秒跳与断点续传。' });
+      } else {
+        code = 416; phrase = 'Range Not Satisfiable';
+        resHeaders.push(['Content-Range', 'bytes */82']);
+        resBody = '{"error": "请求的字节区间 10MB~12MB 超出当前资源大小"}';
+        screenMsg = '⚠️ 范围越界（416 Range Not Satisfiable）：你向一个小文本资源请求了 10MB~12MB 切片，请切换到 /video/ep1.mp4 测试 206 分段拉取。';
+        logs.push({ cls: 'tk-http-log-warn', text: '③ [服务器] 请求携带 Range: bytes=10485760-12582911，但目标资源总长仅数十字节 → 返回 416。' });
+      }
+    } else if (method === 'GET' && isVideoPath) {
+      code = 200; phrase = 'OK';
       resHeaders.push(['Accept-Ranges', 'bytes']);
-      resHeaders.push(['Content-Range', 'bytes 10485760-12582911/524288000']);
       resHeaders.push(['Content-Type', 'video/mp4']);
-      resHeaders.push(['Content-Length', '2097152']);
-      resBody = '[此处为 2MB 视频二进制切片流，无需下载整部 500MB 视频即可在播放器立即开播]';
-      screenMsg = '🎬 视频播放器立即从第 15 分钟起播（206 分段拉取）：只下载你拖动进度条所在的那 2MB 切片！';
-      logs.push({ cls: 'tk-http-log-ok', text: '③ [媒体服务] 按 Range 切下第 10MB~12MB 片段返回 206，支持进度条秒跳与断点续传。' });
+      resHeaders.push(['Content-Length', '524288000']);
+      resBody = '[请求未携带 Range 头：服务器按规范返回完整 500MB 视频文件流，并通过 Accept-Ranges: bytes 告知浏览器支持分段拉取]';
+      screenMsg = '🎬 完整拉取视频（200 OK）：因请求未携带 Range 头，服务器返回完整文件，同时宣告 Accept-Ranges: bytes（勾选 Range 头即可触发 206）。';
+      logs.push({ cls: 'tk-http-log-ok', text: '③ [媒体服务] 未检测到 Range 头 → 按 HTTP 规范返回 200 OK 完整资源，并附带 Accept-Ranges: bytes。' });
     } else if (hasBody && extra === 'wrongtype') {
       code = 415; phrase = 'Unsupported Media Type';
       resBody = '{"error": "服务器只接收 application/json，拒绝解析 text/plain"}';
@@ -1103,8 +1120,8 @@ body.theme-light .tk-http {
 * **为什么清理电脑垃圾时勾选了「清除 Cookie 及其他网站数据」，所有网站全都要重新扫码登录？**
   因为你亲手把浏览器保险柜里存的几十张网站会员卡一次性全剪碎扔进了垃圾桶。
 * **什么是常听说的 `Session` 和 `Token（JWT）`？**
-  * **`Cookie + Session`（饭店寄存牌模式）**：卡上只印一串随机编号，你的真实身份存在服务器内存或数据库账本里。好处是你在手机上点“退出电脑端登录”时，服务器划掉账本那一行，电脑端立刻下线。
-  * **`Token / JWT`（防伪加密身份证模式）**：现代网页与手机 App 常用。服务器直接把“你是张三、有效期到下周三”写进证件并用只有服务器知道的私钥盖上防伪钢印交给电脑保存（常放在请求头 `Authorization: Bearer xxx` 中）。服务器验票时只需核对防伪钢印真假，连数据库账本都不用查，几十台服务器集群分流起来极其轻松。
+    * **`Cookie + Session`（饭店寄存牌模式）**：卡上只印一串随机编号，你的真实身份存在服务器内存或数据库账本里。好处是你在手机上点“退出电脑端登录”时，服务器划掉账本那一行，电脑端立刻下线。
+    * **`Token / JWT`（防伪加密身份证模式）**：现代网页与手机 App 常用。服务器直接把“你是张三、有效期到下周三”写进证件并用只有服务器知道的私钥盖上防伪钢印交给电脑保存（常放在请求头 `Authorization: Bearer xxx` 中）。服务器验票时只需核对防伪钢印真假，连数据库账本都不用查，几十台服务器集群分流起来极其轻松。
 
 ### 外挂二：省下 80% 等待时间——电脑浏览器的两级缓存与 `Ctrl + F5`
 
@@ -1195,19 +1212,19 @@ body.theme-light .tk-http {
 1. 随便打开一个你常逛的大型网站（如 B 站、知乎或 GitHub），按下键盘上的 **`F12`**，点击顶部的 **「网络（Network）」**。
 2. 在表格标题栏（名称、状态、类型那一行）上**点击鼠标右键**，把 **「协议（Protocol）」** 勾选出来。
 3. 按 **`F5`** 刷新网页：
-   * 看 **「协议」列**：你会惊喜地发现满屏几乎全是最先进的 **`h2`** 甚至 **`h3`**！
-   * 看 **「状态」与「大小」列**：你会看到大量 `200`（后面括号写着 `内存缓存 memory cache` 或 `磁盘缓存 disk cache`）以及省流量的 **`304`**！
-   * 随便点开左侧第一行请求，右侧切到 **「标头（Headers）」**，你就能亲眼看到刚刚学过的 `Request URL`、`Status Code`、`User-Agent`、`Cookie`、`Cache-Control` 一字排开！
+    * 看 **「协议」列**：你会惊喜地发现满屏几乎全是最先进的 **`h2`** 甚至 **`h3`**！
+    * 看 **「状态」与「大小」列**：你会看到大量 `200`（后面括号写着 `内存缓存 memory cache` 或 `磁盘缓存 disk cache`）以及省流量的 **`304`**！
+    * 随便点开左侧第一行请求，右侧切到 **「标头（Headers）」**，你就能亲眼看到刚刚学过的 `Request URL`、`Status Code`、`User-Agent`、`Cookie`、`Cache-Control` 一字排开！
 
 ### 玩法二：在电脑终端里敲一行命令，裸眼看原始面单
 不管你用的是 Windows 10/11（按 `Win + R` 输入 `powershell` 回车）还是 Mac / Linux（打开「终端」），系统里其实都已经自带了一个极简纯文字版 HTTP 发包神器 **`curl`**。复制对应命令粘进去按回车（`-I` 参数代表发送我们前面提过的 `HEAD` 请求，只拿响应头面单）：
 
 ```powershell
 # Windows PowerShell 请输入（加 .exe 以免被 PowerShell 别名拦截）：
-curl.exe -I https://www.example.com
+curl.exe -I [https://www.example.com](https://www.example.com)
 
 # macOS / Linux 终端请输入：
-curl -I https://www.example.com
+curl -I [https://www.example.com](https://www.example.com)
 ```
 
 不到一秒钟，黑底白字的窗口里就会原汁原味吐出远方服务器寄回给你的真实 HTTP 响应面单——状态行、日期、`Content-Type`、`ETag`、`Cache-Control` 历历在目，没有任何魔法滤镜！
