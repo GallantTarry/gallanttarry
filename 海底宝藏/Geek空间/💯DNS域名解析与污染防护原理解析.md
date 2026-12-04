@@ -1,6 +1,6 @@
 # 💯DNS域名解析与污染防护原理解析
 
-> **DNS（Domain Name System，域名系统）** 是互联网的分布式电话簿，负责把人类易记的域名（如 `www.example.com` 或中文域名 `土块.art`）翻译成路由器唯一认识的 IP 地址（如 `93.184.216.34`）；而 **DNS 污染（DNS Poisoning）** 则是利用传统明文 UDP 53 协议“无加密、无密码学签名”的弱点，由链路中间设备照抄请求参数、伪造并抢先返回虚假 IP 的网络干扰技术。  
+> **DNS（Domain Name System，域名系统）** 是互联网的分布式电话簿，负责把人类易记的域名（如 `www.example.com` 或中文域名 `土块.art`）翻译成路由器唯一认识的 IP 地址（如示例 IP `203.0.113.10`）；而 **DNS 污染（DNS Poisoning）** 则是利用传统明文 UDP 53 协议“无加密、无密码学签名”的弱点，由链路中间设备照抄请求参数、伪造并抢先返回虚假 IP 的网络干扰技术。  
 > 简单来说，输入网址按下回车的第一毫秒，浏览器连目标服务器在哪都不知道；**必须先经过一场层层递进的 DNS 问路接力拿到真实 IP，后续的 TCP 握手、CIDR 路由转发和 HTTP 通信才能正式启动。**
 
 如果把访问网站比作给远方朋友寄信：IP 地址是精确到经纬度的门牌坐标，**DNS 就是遍布全球的查号台网络**；而 **DNS 污染**，就像是你在电话里大声问查号台“某某家住哪”，还没等远方的总台开口，旁边偷听的陌生人就冒充查号台、照着你刚喊出的问题抢先报出一个假地址——你一核对来电号码和所问人名都对得上，便采纳了这“第一声合格回答”挂断电话，结果把信寄去了空房子。
@@ -117,7 +117,7 @@ if __name__ == "__main__":
 
 ## 四、交互实验室：DNS 递归解析与链路污染抢答模拟器
 
-为了直观感受**“明文 UDP 53 下的旁路抢答竞态（Race Condition）”**，以及**“DoH/DoT 加密隧道与 DNSSEC 签名校验如何拦截污染”**，你可以在下方实验室中切换预设场景或自由组合协议与防护开关，点击 **「▶ 发起 DNS 查询」** 观察报文竞速与校验过程：
+为了直观感受**“明文 UDP 53 下的旁路抢答竞态（Race Condition）”**，以及**“DoH/DoT 加密隧道与 DNSSEC 签名校验如何拦截污染”**，你可以在下方实验室中切换预设场景或自由组合协议与防护开关（也可尝试对根域 `土块.art` 发起 `CNAME` 查询，观察 RFC 1034 的根域限制），点击 **「▶ 发起 DNS 查询」** 观察报文竞速与校验过程：
 
 <style>
 .tk-dns {
@@ -386,7 +386,7 @@ body.theme-light .tk-dns {
 <section id="tk-dns-lab" class="tk-dns" aria-label="DNS 域名解析与链路污染抢答模拟器">
   <div class="tk-dns-head">
     <div class="tk-dns-title"><span class="tk-dns-dot"></span><span>DNS 递归解析与链路污染抢答模拟器</span></div>
-    <span class="tk-dns-legend">对比明文 UDP 53 竞态抢答、DoH/DoT 加密通道与 DNSSEC 签名校验</span>
+    <span class="tk-dns-legend">对比明文 UDP 53 抢答、DoH/DoT 与 DNSSEC（演示地址均为 RFC 5737 / RFC 3849 示例 IP）</span>
   </div>
   <div class="tk-dns-presets">
     <button type="button" class="tk-dns-btn is-primary" id="tk-dn-run">▶ 发起 DNS 查询</button>
@@ -400,9 +400,9 @@ body.theme-light .tk-dns {
     <div class="tk-dns-field">
       <span class="tk-dns-label">查询域名 (Domain)</span>
       <select id="tk-dn-domain" class="tk-dns-select" aria-label="查询域名">
-        <option value="www.example.com" selected>www.example.com (标准域)</option>
-        <option value="土块.art">土块.art (IDN → xn--udsye.art)</option>
-        <option value="api.blocked-demo.org">api.blocked-demo.org (敏感演示域)</option>
+        <option value="www.example.com" selected>www.example.com (标准子域)</option>
+        <option value="土块.art">土块.art (根域 IDN → xn--udsye.art)</option>
+        <option value="api.blocked-demo.org">api.blocked-demo.org (敏感演示子域)</option>
       </select>
     </div>
     <div class="tk-dns-field">
@@ -485,34 +485,38 @@ body.theme-light .tk-dns {
   var hops = Array.prototype.slice.call(document.querySelectorAll('#tk-dn-pipe .tk-dns-hop'));
   var timers = [];
 
+  // 演示地址均采用 RFC 5737 (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) 与 RFC 3849 (2001:db8::/32) 文档示例网段
   var records = {
     'www.example.com': {
       wire: 'www.example.com',
-      A: '93.184.216.34',
-      AAAA: '2606:2800:220:1:248:1893:25c8:1946',
-      CNAME: 'edge.example.cdn.net',
+      isApex: false,
+      A: '203.0.113.34',
+      AAAA: '2001:db8:100::34',
+      CNAME: 'edge.example.net',
       fakeA: '198.51.100.66',
-      fakeAAAA: '2001:db8::dead:beef',
+      fakeAAAA: '2001:db8:dead::beef',
       fakeCNAME: 'sinkhole.invalid',
       ttl: 300
     },
     '土块.art': {
       wire: 'xn--udsye.art',
-      A: '104.21.48.12',
-      AAAA: '2606:4700:3031::6815:300c',
-      CNAME: 'tukuai-pages.github.io',
+      isApex: true,
+      A: '192.0.2.48',
+      AAAA: '2001:db8:200::48',
+      CNAME: null,
       fakeA: '198.51.100.99',
-      fakeAAAA: '2001:db8::bad:c0de',
+      fakeAAAA: '2001:db8:bad::c0de',
       fakeCNAME: 'sinkhole.invalid',
       ttl: 600
     },
     'api.blocked-demo.org': {
       wire: 'api.blocked-demo.org',
-      A: '140.82.114.4',
-      AAAA: '2606:50c0:8000::153',
+      isApex: false,
+      A: '203.0.113.114',
+      AAAA: '2001:db8:300::153',
       CNAME: 'lb.blocked-demo.org',
       fakeA: '198.51.100.250',
-      fakeAAAA: '2001:db8::1',
+      fakeAAAA: '2001:db8:bad::1',
       fakeCNAME: 'blackhole.invalid',
       ttl: 120
     }
@@ -547,13 +551,15 @@ body.theme-light .tk-dns {
     var hasPoison = elPoison.checked;
     var useSec = elSec.checked;
     var rec = records[dom];
+    var isApexCname = Boolean(rec.isApex && qtype === 'CNAME');
+    var isIpType = (qtype === 'A' || qtype === 'AAAA');
     var txHex = '0x' + Math.floor(0x1000 + Math.random() * 0xEFFF).toString(16).toUpperCase();
     elTxid.textContent = hitCache ? 'TxID: 本地缓存' : ('TxID: ' + txHex);
 
     var realVal = rec[qtype];
     var fakeVal = rec['fake' + qtype];
     var logs = [];
-    var finalAns = realVal;
+    var finalAns = isIpType ? (realVal + ' (示例 IP)') : realVal;
     var finalTtl = rec.ttl + ' s';
     var statusLabel = 'NOERROR (正常)';
     var verdictText = '解析成功 · 结果可信';
@@ -575,12 +581,21 @@ body.theme-light .tk-dns {
       realPct = 12;
       realMsText = '0.4 ms';
       finalTtl = Math.floor(rec.ttl * 0.6) + ' s (剩余)';
-      statusLabel = 'NOERROR (缓存命中)';
-      verdictText = '本地缓存命中 · 零网络开销';
-      verdictCls = 'is-blue';
       secStatusText = '本次使用缓存，未收到新应答';
       secStatusCls = 'is-blue';
-      logs.push({ cls: 'tk-dns-log-ok', text: '[LocalCache] 命中本机 DNS 缓存，未发出任何外部网络请求，直接返回 ' + realVal });
+      if (isApexCname) {
+        statusLabel = 'NOERROR (NODATA · 负缓存命中)';
+        finalAns = '无（根域按 RFC 1034 不可直接配置 CNAME）';
+        verdictText = '本地负缓存命中 · 根域无 CNAME';
+        verdictCls = 'is-blue';
+        pktAnsCls = 'is-blue';
+        logs.push({ cls: 'tk-dns-log-info', text: '[LocalCache] 命中本机负缓存（Negative Cache）：根域名 xn--udsye.art 必须承载 SOA/NS 记录，按 RFC 1034 不可共存 CNAME，直接返回空答案（NODATA）' });
+      } else {
+        statusLabel = 'NOERROR (缓存命中)';
+        verdictText = '本地缓存命中 · 零网络开销';
+        verdictCls = 'is-blue';
+        logs.push({ cls: 'tk-dns-log-ok', text: '[LocalCache] 命中本机 DNS 缓存，未发出任何外部网络请求，直接返回 ' + realVal + (isIpType ? '（示例 IP）' : '') });
+      }
       if (hasPoison || useSec) {
         logs.push({ cls: 'tk-dns-log-info', text: '[Info] 因本次直接使用本地缓存，链路旁路抢答与新应答签名校验均未触发' });
       }
@@ -595,28 +610,45 @@ body.theme-light .tk-dns {
         fakeMsText = 'DPI 盲视';
         logs.push({ cls: 'tk-dns-log-warn', text: '[On-Path DPI] 检测到加密流量，无法提取明文 QNAME，旁路抢答注入失效！' });
       }
-      logs.push({ cls: 'tk-dns-log-ok', text: '[Resolver] 所选递归解析器返回 ' + qtype + ' 记录：' + realVal + '（前提：信任所选解析器及其上游结果）' });
-      if (useSec) {
-        logs.push({ cls: 'tk-dns-log-ok', text: '[DNSSEC] 目标域已签名且公钥信任链核实通过（AD=1）' });
+      if (isApexCname) {
+        statusLabel = 'NOERROR (NODATA · 根域无 CNAME)';
+        finalAns = '无（根域按 RFC 1034 不可直接配置 CNAME）';
+        pktAnsCls = 'is-blue';
+        verdictText = '加密通道正常 · 根域无 CNAME (NODATA)';
+        verdictCls = 'is-blue';
+        logs.push({ cls: 'tk-dns-log-info', text: '[RFC 1034] 根域名 xn--udsye.art 存在 SOA/NS 记录，权威服务器按标准不返回 CNAME（即使启用 CNAME Flattening，也仅在查询 A/AAAA 时于权威端展平返回 IP）' });
+        if (useSec) {
+          logs.push({ cls: 'tk-dns-log-ok', text: '[DNSSEC] 权威区返回的 NSEC/NSEC3 不存在性证明验签通过（AD=1），确认根域无 CNAME 记录' });
+        }
+      } else {
+        logs.push({ cls: 'tk-dns-log-ok', text: '[Resolver] 所选递归解析器返回 ' + qtype + ' 记录：' + realVal + (isIpType ? '（示例 IP）' : '') + '（前提：信任所选解析器及其上游结果）' });
+        if (useSec) {
+          logs.push({ cls: 'tk-dns-log-ok', text: '[DNSSEC] 目标域已签名且公钥信任链核实通过（AD=1）' });
+        }
+        verdictText = '加密连接防旁路窃听 · 解析完成';
+        verdictCls = 'is-ok';
       }
-      verdictText = '加密连接防旁路窃听 · 解析完成';
-      verdictCls = 'is-ok';
     } else if (hasPoison && !useSec) {
       pipeMode = 'poison';
       fakePct = 24;
       realPct = 100;
       fakeMsText = '18 ms (先到!)';
       realMsText = '145 ms (被丢弃)';
-      finalAns = fakeVal;
+      finalAns = isIpType ? (fakeVal + ' (伪造示例 IP)') : (fakeVal + ' (伪造)');
       finalTtl = '60 s (伪造)';
       statusLabel = 'NOERROR (已遭污染!)';
       verdictText = '⚠️ 遭遇 UDP 53 抢答污染！';
       verdictCls = 'is-err';
       pktAnsCls = 'is-err';
-      logs.push({ cls: 'tk-dns-log-warn', text: '[UDP/53] 发出明文查询 QNAME=' + rec.wire + '，暴露地址、端口与 TxID=' + txHex });
-      logs.push({ cls: 'tk-dns-log-err', text: '[18ms 旁路抢答] 中间设备照抄地址、端口、TxID 与 Question，抢先塞回假记录 ' + fakeVal });
+      logs.push({ cls: 'tk-dns-log-warn', text: '[UDP/53] 发出明文查询 QNAME=' + rec.wire + ' (' + qtype + ')，暴露地址、端口与 TxID=' + txHex });
+      logs.push({ cls: 'tk-dns-log-err', text: '[18ms 旁路抢答] 中间设备照抄地址、端口、TxID 与 Question，抢先塞回假记录 ' + fakeVal + (isIpType ? '（伪造示例 IP）' : '') });
       logs.push({ cls: 'tk-dns-log-err', text: '[StubResolver] 伪造响应通过地址/端口/TxID/查询内容核对且抢先到达，被采纳并关闭 Socket' });
-      logs.push({ cls: 'tk-dns-log-warn', text: '[145ms 真包迟到] 权威真实响应 ' + realVal + ' 抵达时查询已结束，被内核丢弃' });
+      logs.push({
+        cls: 'tk-dns-log-warn',
+        text: isApexCname
+          ? '[145ms 真包迟到] 权威真实响应（根域无 CNAME 的 NODATA 应答）抵达时查询已结束，被内核丢弃'
+          : ('[145ms 真包迟到] 权威真实响应 ' + realVal + ' 抵达时查询已结束，被内核丢弃')
+      });
     } else if (hasPoison && useSec) {
       pipeMode = 'secblock';
       fakePct = 24;
@@ -640,9 +672,21 @@ body.theme-light .tk-dns {
       realMsText = '118 ms';
       logs.push({ cls: 'tk-dns-log-info', text: '[UDP/53] 向递归解析器发出查询 QNAME=' + rec.wire + ' (' + qtype + ')' });
       logs.push({ cls: 'tk-dns-log-info', text: '[Iterative] 依次问路 根服务器 → TLD 顶级域 → 权威域名服务器' });
-      logs.push({ cls: 'tk-dns-log-ok', text: '[Answer] 响应通过地址/端口/TxID/问题核对，收下真实应答 ' + realVal + '（TTL=' + rec.ttl + 's）' });
-      if (useSec) {
-        logs.push({ cls: 'tk-dns-log-ok', text: '[DNSSEC] 目标域已签名且信任链校验通过（Secure, AD=1）' });
+      if (isApexCname) {
+        statusLabel = 'NOERROR (NODATA · 根域无 CNAME)';
+        finalAns = '无（根域按 RFC 1034 不可直接配置 CNAME）';
+        pktAnsCls = 'is-blue';
+        verdictText = '解析完成 · 根域按标准无 CNAME';
+        verdictCls = 'is-blue';
+        logs.push({ cls: 'tk-dns-log-info', text: '[RFC 1034] 根域名 xn--udsye.art 必须包含 SOA/NS 记录，按标准不可共存 CNAME，权威服务器返回 NOERROR 空答案（NODATA）；如开启 CNAME Flattening，仅对 A/AAAA 查询展平返回 IP' });
+        if (useSec) {
+          logs.push({ cls: 'tk-dns-log-ok', text: '[DNSSEC] 权威区返回的 NSEC/NSEC3 不存在性证明校验通过（Secure, AD=1）' });
+        }
+      } else {
+        logs.push({ cls: 'tk-dns-log-ok', text: '[Answer] 响应通过地址/端口/TxID/问题核对，收下真实应答 ' + realVal + (isIpType ? '（示例 IP）' : '') + '（TTL=' + rec.ttl + 's）' });
+        if (useSec) {
+          logs.push({ cls: 'tk-dns-log-ok', text: '[DNSSEC] 目标域已签名且信任链校验通过（Secure, AD=1）' });
+        }
       }
     }
 
@@ -747,13 +791,13 @@ body.theme-light .tk-dns {
 
 ## 五、高频 DNS 记录类型速查与 TTL 缓存哲学
 
-在配置 Cloudflare、阿里云 DNS 或排查网站解析失败时，最常打交道的是以下 6 种记录类型：
+在配置 Cloudflare、阿里云 DNS 或排查网站解析失败时，最常打交道的是以下 6 种记录类型（表中 IP 均为 RFC 5737 / RFC 3849 文档示例 IP）：
 
 | 记录类型 | 全称 / 核心作用 | 典型配置示例 | 常见工程坑点 |
 | :--- | :--- | :--- | :--- |
-| **`A`** | IPv4 地址映射 | `土块.art → 104.21.48.12` | 最基础记录，目标值必须是合法 IPv4 地址 |
-| **`AAAA`** | IPv6 地址映射 | `example.com → 2606:2800:...` | 移动 5G 与校园网优先走 AAAA，若服务器未监听 IPv6 会导致首屏卡顿 |
-| **`CNAME`** | 域名别名指向 | `www.example.com → app.pages.dev` | **根域名（Apex）在 RFC 标准中不能直接配 CNAME**（Cloudflare 通过 CNAME Flattening 在服务端展平为 A 记录解决） |
+| **`A`** | IPv4 地址映射 | `土块.art → 192.0.2.48`（示例 IP） | 最基础记录，目标值必须是合法 IPv4 地址 |
+| **`AAAA`** | IPv6 地址映射 | `example.com → 2001:db8:100::34`（示例 IP） | 移动 5G 与校园网优先走 AAAA，若服务器未监听 IPv6 会导致首屏卡顿 |
+| **`CNAME`** | 域名别名指向 | `www.example.com → app.pages.dev` | **根域名（Apex）在 RFC 1034 标准中不能直接配 CNAME**（Cloudflare 等通过 CNAME Flattening 在权威端展平为 A/AAAA 记录返回，直接查询 CNAME 返回空答案 NODATA） |
 | **`NS`** | 指定权威域名服务器 | `example.com → ns1.cloudflare.com` | 修改域名托管商（换 DNS 服务商）改的就是它 |
 | **`MX`** | 邮件交换服务器 | `example.com → mail.google.com` | 带优先级数值，数值越小优先级越高 |
 | **`TXT`** | 纯文本声明记录 | `v=spf1 include:_spf.google.com ~all` | 用于域名所有权验证、防邮件伪造（SPF / DKIM / DMARC） |
