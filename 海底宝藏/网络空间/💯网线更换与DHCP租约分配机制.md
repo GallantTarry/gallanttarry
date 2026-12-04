@@ -80,7 +80,8 @@
 
 * 主板出厂时在 BIOS 固件里额外预留了一串专属于这台笔记本的**系统级直通 MAC 地址**；
 * 开启该选项并接入受支持的 USB-C / 雷电扩展坞时，系统底层驱动会自动用这串直通 MAC **覆盖掉扩展坞内置芯片的出厂 MAC**；
-* 这样一来，无论你在公司换插哪一个工位的扩展坞，向路由器上报的 `chaddr` 与 `Option 61` 始终是笔记本自己的同一串直通 MAC，**内网 IP 与准入权限都能纹丝不动**。
+* 这样一来，无论你在公司换插哪一个工位的扩展坞，向路由器上报的 `chaddr` 与 `Option 61` 始终是笔记本自己的同一串直通 MAC，**内网 IP 与准入权限都能纹丝不动**；
+* **硬件兼容门槛提醒**：MAPT 并非单靠笔记本 BIOS 就能通吃所有外设，它需要**扩展坞网卡芯片、系统驱动与主板 ACPI 固件三方协同**（常见于品牌原厂扩展坞及支持直通特性的 Realtek `RTL8153` / `RTL8156`、特定 Intel 控制器）。若开启 BIOS 开关后插上杂牌低价转接线或不支持该指令的 `ASIX` 方案扩展坞，直通会静默失效，系统仍会回退上报线缆芯片的出厂 MAC。
 
 ### 3. 普通纯铜双绞线：哪 3 种情况下换线也会变 IP？
 
@@ -111,14 +112,16 @@
 * **核心优势**：集中管理最省心，日后调整 DNS 或网关时全网自动同步，且路由器会主动为你预留该地址，**从根源上杜绝局域网 IP 冲突**。
 * **Type-C 网线避坑提示**：静态绑定认的是网卡 MAC——若目标设备通过 Type-C 转接线联网，绑定的其实是**那根转接线芯片的 MAC**。请给这根线做好标记专机专用，否则一旦换线，静态绑定就会因 MAC 不匹配而失效。
 
-#### 方案二：在终端操作系统内手动填写静态 IP（严守两条防翻车铁律）
+#### 方案二：在终端操作系统内手动填写静态 IP（严守三条防翻车铁律）
 
-如果你无权登录公司或房东的路由器后台，只能在电脑网络适配器属性中关闭 DHCP、手动指定静态 IPv4 配置，请务必严守以下两条工程铁律：
+如果你无权登录公司或房东的路由器后台，只能在电脑网络适配器属性中关闭 DHCP、手动指定静态 IPv4 配置，请务必严守以下三条工程铁律：
 
 1. **静态 IP 必须避开路由器的动态 DHCP 地址池区间（防撞车铁律）**：
    假设路由器网关是 `192.168.1.1`，动态地址池设为 `192.168.1.100` ~ `192.168.1.249`，手动填写的静态 IP **应选在地址池之外的 `.2` ~ `.99` 范围**（例如 `192.168.1.50`）。选定前请先确认无人占用——由于 Windows 防火墙和多数终端默认禁 `ping`，仅靠 `ping` 不通容易误判撞车，**稳妥做法是 `ping` 完立即执行 `arp -a` 检查二层 ARP 表是否解析出对应 MAC**（有权限时最好直接对照路由器后台设备列表）。若图省事随手填了一个池内的 `.105`，因为你没走 DHCP 登记，当这台电脑休眠未响应探测时，路由器很可能把 `.105` 分给新连 Wi-Fi 的手机；等电脑唤醒瞬间就会爆发**局域网 IP 地址冲突**，导致两台设备双双断流！
 2. **切勿漏填子网掩码、默认网关与 DNS 服务器（防“假断网”铁律）**：
    将 IP 切为手动模式时，Windows 会同步要求手动填写 **DNS 服务器**。若只填了 IP（`192.168.1.50`）、子网掩码（`255.255.255.0`）和默认网关（`192.168.1.1`）却把 DNS 留空，就会出现经典的**“能登已在线软件、能 `ping` 通外网纯数字 IP，但浏览器打不开任何域名网站”**的半瘫痪现象（DNS 可填入路由器网关 IP，或 `223.5.5.5`、`119.29.29.29` 等公共 DNS）。
+3. **仅推荐用于固定台式机/服务器，笔记本慎用（防“换网断联”铁律）**：
+   在操作系统内写死静态 IP 会彻底丧失跨局域网的自动适配能力。如果你在公司给网口（或随身 Type-C 转接线）手动填死了 `10.10.20.50`，下班带回家插上 `192.168.1.0/24` 的家用路由器时，设备会因为网段与网关不匹配直接彻底断网，必须再次手动改回“自动获得 IP 地址”。**这也是日常优先推荐方案一（路由器侧绑定）的根本原因——既能锁死内网地址，又保留了设备带出门即插即用的漫游灵活性。**
 
 > **Type-C 网线避坑提示**：与方案一相呼应，Windows 与 macOS 的手动静态 IPv4 配置同样是**按网卡适配器实例（GUID / 硬件端口）独立保存**的。若你给 A 号 Type-C 转接线手动填了 `192.168.1.50`，一旦换插 B 号转接线，系统会将其枚举为全新外置网卡并默认启用自动获取（DHCP），原手动静态配置同样不会跟着迁移过去。
 
@@ -139,7 +142,7 @@
 
 ### 动手实验：换线与 DHCP 租约分配交互沙盒
 
-点击下方 **6 个典型场景预设按钮**（也可任意自由组合三个下拉菜单并点击「执行拔插检测」），实时观察**上报网卡 MAC 的变化**、**DHCP 握手报文路径**以及**路由器租约账本（Lease Table）**的动态增删过程：
+点击下方 **6 个典型场景预设按钮**，或任意自由组合三个下拉菜单（切换即自动推演，也可点击「重播握手过程」回看动画），实时观察**上报网卡 MAC 的变化**、**DHCP 握手报文路径**以及**路由器租约账本（Lease Table）**的动态增删过程：
 
 <style>
 .tk-dhcp {
@@ -458,7 +461,7 @@ body.theme-light .tk-dhcp {
     <span class="tk-dhcp-tag">RFC 2131 LEASE SIMULATOR</span>
   </div>
   <div class="tk-dhcp-presets">
-    <button type="button" class="tk-dhcp-btn is-primary" id="tk-dh-run">▶ 执行拔插检测</button>
+    <button type="button" class="tk-dhcp-btn is-primary" id="tk-dh-run">▶ 重播握手过程</button>
     <button type="button" class="tk-dhcp-btn" id="tk-dh-p0">1. 台式机换普通网线</button>
     <button type="button" class="tk-dhcp-btn is-current" id="tk-dh-p1">2. 轻薄本换另一条 Type-C 线</button>
     <button type="button" class="tk-dhcp-btn" id="tk-dh-p2">3. 商务本开 MAC 直通换扩展坞</button>
@@ -749,20 +752,20 @@ body.theme-light .tk-dhcp {
         ];
       } else {
         verdictText = '内网 IP 改变（旧租期耗尽且原号被占）';
-        modeText = 'DHCPNAK → DORA';
+        modeText = 'INIT → DORA';
         steps = [
-          isMaptSwap ? '① 直通 MAC 离线数日后重连' : '① 原网卡离线数日后插线重连',
-          '② 请求原 IP 收到 DHCPNAK',
-          '③ 退回 INIT 重发 DISCOVER',
-          '④ 获配空闲地址 192.168.1.118'
+          isMaptSwap ? '① 直通 MAC 离线超期，本地租约失效' : '① 离线超期，本地租约已失效',
+          '② 直接进入 INIT 广播 DISCOVER',
+          '③ 旧号已被他机占用，提议 .118',
+          '④ REQUEST → ACK 落账新号'
         ];
         rows = [
           { cls: '', mac: 'DC:A6:32:77:88:99', ip: oldIp, state: '原租约已过期，已被他机抢占' },
           { cls: 'is-new', mac: newMac, ip: newIp, state: '★ 旧号已失，改派新空闲号' }
         ];
         logs = [
-          ['租期与地址池竞争：', hwDesc + '，上报 MAC（`' + newMac + '`）并未改变；但因设备离线超过租期且地址池紧张，原 `' + oldIp + '` 已被其他新入网设备抢占。'],
-          ['协议路径解读：', '路由器回复 `DHCPNAK` 拒绝续用旧地址，客户端随即退回 `INIT` 状态重发 `DHCPDISCOVER`，走完完整 `DORA` 流程后获配空闲地址 `192.168.1.118`。']
+          ['租期与地址池竞争：', hwDesc + '，上报 MAC（`' + newMac + '`）并未改变；但因设备离线已超过租期且地址池紧张，原 `' + oldIp + '` 已被其他新入网设备抢占。'],
+          ['协议路径解读：', '按 `RFC 2131`，客户端本地已判定旧租约失效，不会走 `INIT-REBOOT`（也不会触发 `DHCPNAK`），而是直接从 `INIT` 状态广播 `DHCPDISCOVER`（部分系统会在 `Option 50` 附带旧 IP 作为偏好建议）；路由器发现原号被占后，直接通过 `DHCPOFFER` 下发空闲地址 `192.168.1.118`。']
         ];
       }
     } else if (macChanged) {
@@ -927,7 +930,7 @@ body.theme-light .tk-dhcp {
   [elHw, elAct, elNet].forEach(function (sel) {
     sel.addEventListener('change', function () {
       markPreset(-1);
-      render(compute(), false);
+      render(compute(), true);
     });
   });
 
@@ -976,7 +979,7 @@ ipconfig /release "以太网"; ipconfig /renew "以太网"
 
 ### 2. macOS 系统
 
-打开「终端（Terminal）」，依次运行以下两条命令：
+打开「终端（Terminal）」，依次运行以下命令：
 
 ```bash
 # 1. 列出所有物理网络硬件端口，一眼区分内置网口与 USB/雷电扩展坞网卡（记下对应的 Device 名如 en5）
@@ -984,6 +987,9 @@ networksetup -listallhardwareports
 
 # 2. 直接透视路由器最近一次发给该网口的原始 DHCPACK 报文内容（将 en5 替换为实际设备名）
 ipconfig getpacket en5
+
+# 3. 若换插网口或排障后需手动重新向路由器触发 DHCP 申请（需管理员密码）
+sudo ipconfig set en5 DHCP
 ```
 
 `ipconfig getpacket` 是 macOS 内置的排障利器，无需抓包工具即可原样打印路由器回传的 `yiaddr`（分配的 IP）、`chaddr`（网卡 MAC）、`server_identifier`（DHCP 服务器）以及十六进制 `lease_time`（例如 `0x15180` 换算为十进制即 `86400` 秒 = 24 小时）。
@@ -993,11 +999,15 @@ ipconfig getpacket en5
 打开终端运行：
 
 ```bash
-# 查看各网卡 IPv4 地址、是否由 DHCP 动态分配（dynamic 标记）及剩余有效秒数（valid_lft）
+# 1. 查看各网卡 IPv4 地址、是否由 DHCP 动态分配（dynamic 标记）及剩余有效秒数（valid_lft）
 ip -4 addr show
 
-# 若使用外置 Type-C 网卡或扩展坞，可直接查看 USB 总线上挂载的网卡芯片型号
+# 2. 若使用外置 Type-C 网卡或扩展坞，可直接查看 USB 总线上挂载的网卡芯片型号
 lsusb
+
+# 3. 若换口或排障后需手动重新触发 DHCP 续约/重领（按系统网络管理器二选一，将 eth0 替换为实际接口名）
+sudo nmcli device reapply eth0      # NetworkManager（桌面版 / RHEL / Fedora 常见）
+sudo networkctl renew eth0          # systemd-networkd（Ubuntu Server 常见）
 ```
 
 在 `ip -4 addr show` 输出中，`inet 192.168.1.102/24 brd ... scope global dynamic` 下方的 `valid_lft 82410sec` 就是内核正在实时倒计时的当前 DHCP 租约剩余秒数。
