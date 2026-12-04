@@ -50,7 +50,9 @@
 
 > **排障实战彩蛋：为什么有时换完网线，电脑查出 `169.254.x.x` 且彻底上不了网？**
 >
-> 当你换上一根内部铜芯折断的劣质网线，或误把网线插进了未连上层路由器的孤立交换机时，网卡物理指示灯虽然会亮（触发系统发起寻址），但连续发出的 `DHCPDISCOVER` 广播没有任何 DHCP 服务器应答。此时 Windows 与 macOS 会遵循 [RFC 3927](https://www.rfc-editor.org/rfc/rfc3927.html) 启动**链路本地寻址（APIPA）**，在 `169.254.0.0/16` 段自拟一个临时地址。以后只要在排障时看到 `169.254` 开头，一秒就能锁定病根：**电脑没够着路由器的 DHCP 服务，重点排查上联跳线、VLAN 隔离或路由器 DHCP 开关！**
+> 当网口物理指示灯正常亮起（Link Up，触发系统发起寻址），但连续发出的 `DHCPDISCOVER` 广播没有任何服务器应答时，Windows 与 macOS 会遵循 [RFC 3927](https://www.rfc-editor.org/rfc/rfc3927.html) 启动**链路本地寻址（APIPA）**，在 `169.254.0.0/16` 网段自拟一个无网关的临时地址。
+>
+> 需要注意的是：**普通网线铜芯折断一般不会触发 `169.254.x.x`**（1/2/3/6 号核心线断路会直接 Link Down，系统提示“网络电缆被拔出”；仅 4/5/7/8 断路则会从千兆降速至百兆并照常拿到正常 IP）。实战中看到 **“灯亮 + `169.254.x.x`”**，九成以上是 **L2/L3 逻辑或上联故障**——例如网线误插进了未接上层路由的孤立交换机、路由器 DHCP 服务关闭或地址池耗尽、交换机 VLAN 隔离 / 802.1X 准入拦截，仅在极少数严重串扰或单通的劣质线缆上（勉强协商成功但广播丢包）才会触发。排障时优先查**上联跳线、VLAN 策略与路由器 DHCP 状态**，一查一个准！
 
 ---
 
@@ -67,7 +69,7 @@
 
 这两类配件与传统纯铜双绞线有着本质的代差：
 
-* **MAC 地址长在线上，不在电脑上**：Type-C 转接线或扩展坞内部封装了一颗完整的 **USB 以太网控制器芯片**（千兆常见如 `Realtek RTL8153`、`ASIX AX88179`，2.5G 常见如 `Realtek RTL8156`；雷电扩展坞则常内置 PCIe 通道的 `Intel I225` 芯片）。每颗芯片在出厂时，都已在内部非易失性存储器（eFuse / EEPROM）中烧录了**独立的全球唯一物理 MAC 地址**。
+* **MAC 地址长在线上，不在电脑上**：Type-C 转接线或扩展坞内部封装了一颗完整的 **USB 以太网控制器芯片**（千兆常见如 `Realtek RTL8153`、`ASIX AX88179`，2.5G 常见如 `Realtek RTL8156`；雷电 / USB4 扩展坞则常内置 PCIe 通道的 `Intel I225` 芯片）。每颗芯片在出厂时，都已在内部非易失性存储器（eFuse / EEPROM）中烧录了**独立的全球唯一物理 MAC 地址**。
 * **换线的连带连锁反应**：当你把工位上的 A 号 Type-C 网线拔下，换插同事递过来的 B 号同款 Type-C 网线时，**操作系统的硬件总线实际经历了一次“卸载旧外置网卡 → 枚举全新外置网卡”的热插拔过程**。系统随即带着 B 线芯片那串陌生的 MAC 地址发起 `DORA` 广播；而在路由器的租约账本里，刚才 A 线的旧租约尚未过期（正占着原 IP），面对眼前这串查无记录的新 MAC，路由器自然将其判定为**第二台全新入网的设备**，从地址池里另行分配一个**全新的内网 IP**。
 
 ### 2. 企业级解药：商用本 BIOS 里的「MAC 地址直通」
@@ -114,9 +116,11 @@
 如果你无权登录公司或房东的路由器后台，只能在电脑网络适配器属性中关闭 DHCP、手动指定静态 IPv4 配置，请务必严守以下两条工程铁律：
 
 1. **静态 IP 必须避开路由器的动态 DHCP 地址池区间（防撞车铁律）**：
-   假设路由器网关是 `192.168.1.1`，动态地址池设为 `192.168.1.100` ~ `192.168.1.249`，手动填写的静态 IP **应选在地址池之外的 `.2` ~ `.99` 范围**（例如 `192.168.1.50`，选前先 `ping` 一下确认无人占用）。若图省事随手填了一个池内的 `.105`，因为你没走 DHCP 登记，当这台电脑休眠未响应探测时，路由器很可能把 `.105` 分给新连 Wi-Fi 的手机；等电脑唤醒瞬间就会爆发**局域网 IP 地址冲突**，导致两台设备双双断流！
+   假设路由器网关是 `192.168.1.1`，动态地址池设为 `192.168.1.100` ~ `192.168.1.249`，手动填写的静态 IP **应选在地址池之外的 `.2` ~ `.99` 范围**（例如 `192.168.1.50`）。选定前请先确认无人占用——由于 Windows 防火墙和多数终端默认禁 `ping`，仅靠 `ping` 不通容易误判撞车，**稳妥做法是 `ping` 完立即执行 `arp -a` 检查二层 ARP 表是否解析出对应 MAC**（有权限时最好直接对照路由器后台设备列表）。若图省事随手填了一个池内的 `.105`，因为你没走 DHCP 登记，当这台电脑休眠未响应探测时，路由器很可能把 `.105` 分给新连 Wi-Fi 的手机；等电脑唤醒瞬间就会爆发**局域网 IP 地址冲突**，导致两台设备双双断流！
 2. **切勿漏填子网掩码、默认网关与 DNS 服务器（防“假断网”铁律）**：
    将 IP 切为手动模式时，Windows 会同步要求手动填写 **DNS 服务器**。若只填了 IP（`192.168.1.50`）、子网掩码（`255.255.255.0`）和默认网关（`192.168.1.1`）却把 DNS 留空，就会出现经典的**“能登已在线软件、能 `ping` 通外网纯数字 IP，但浏览器打不开任何域名网站”**的半瘫痪现象（DNS 可填入路由器网关 IP，或 `223.5.5.5`、`119.29.29.29` 等公共 DNS）。
+
+> **Type-C 网线避坑提示**：与方案一相呼应，Windows 与 macOS 的手动静态 IPv4 配置同样是**按网卡适配器实例（GUID / 硬件端口）独立保存**的。若你给 A 号 Type-C 转接线手动填了 `192.168.1.50`，一旦换插 B 号转接线，系统会将其枚举为全新外置网卡并默认启用自动获取（DHCP），原手动静态配置同样不会跟着迁移过去。
 
 ---
 
@@ -131,11 +135,11 @@
 | **商用笔记本开启 BIOS MAC 直通**<br>（跨工位更换兼容的 USB-C 扩展坞） | 笔记本 BIOS 系统直通 MAC（覆盖坞站芯片） | **不变** | **保持不变** | 驱动以机身专属直通 MAC 覆盖扩展坞出厂 MAC，路由器识别为同一老设备 |
 | **任意电脑更换普通纯铜网线**<br>（但换插进不同 VLAN / 访客网段端口） | 原网卡自身 | **不变** | **必定改变** | 物理端口广播域与子网前缀已变，原地址核验收到 `DHCPNAK` 后重领新子网 IP |
 | **局域网更换全新路由器**<br>（未手动对齐旧网段与静态保留表） | 原网卡自身 | **不变** | **基本必变** | 新路由器默认网段往往不同，且全新 `Lease Table` 为空，按接入先后重新排号 |
-| **网线接入孤立交换机或断芯劣质线**<br>（物理亮灯但与上层 DHCP 服务隔绝） | 原网卡自身 | **不变** | **变为 `169.254.x.x`** | 连续 `DHCPDISCOVER` 广播无响应，系统触发 RFC 3927 链路本地寻址（无法上网） |
+| **接入孤立交换机或 DHCP 隔绝端口**<br>（物理亮灯但广播无法触达 DHCP 服务） | 原网卡自身 | **不变** | **变为 `169.254.x.x`** | 连续 `DHCPDISCOVER` 广播无响应，系统触发 RFC 3927 链路本地寻址（无法上网） |
 
 ### 动手实验：换线与 DHCP 租约分配交互沙盒
 
-点击下方 **6 个典型场景预设按钮**（也可自由组合下拉菜单并点击「执行拔插检测」），实时观察**上报网卡 MAC 的变化**、**DHCP 握手报文路径**以及**路由器租约账本（Lease Table）**的动态增删过程：
+点击下方 **6 个典型场景预设按钮**（也可任意自由组合三个下拉菜单并点击「执行拔插检测」），实时观察**上报网卡 MAC 的变化**、**DHCP 握手报文路径**以及**路由器租约账本（Lease Table）**的动态增删过程：
 
 <style>
 .tk-dhcp {
@@ -147,9 +151,11 @@
   --dh-text: #f1f5f9;
   --dh-muted: #94a3b8;
   --dh-green: #10b981;
+  --dh-primary-fg: #052e16;
   --dh-red: #f43f5e;
   --dh-amber: #f59e0b;
   --dh-blue: #38bdf8;
+  --dh-code-bg: rgba(56, 189, 248, 0.12);
   box-sizing: border-box;
   margin: 22px 0 28px;
   padding: 20px;
@@ -169,9 +175,11 @@ body.theme-light .tk-dhcp {
   --dh-text: #181715;
   --dh-muted: #57524a;
   --dh-green: #1f6e50;
+  --dh-primary-fg: #ffffff;
   --dh-red: #c93b2b;
   --dh-amber: #b86b14;
   --dh-blue: #204e78;
+  --dh-code-bg: rgba(32, 78, 120, 0.1);
   box-shadow: 5px 5px 0 rgba(24, 23, 21, 0.14);
 }
 .tk-dhcp, .tk-dhcp *, .tk-dhcp *::before, .tk-dhcp *::after {
@@ -235,7 +243,7 @@ body.theme-light .tk-dhcp {
 .tk-dhcp-btn.is-primary {
   background: var(--dh-green);
   border-color: var(--dh-green);
-  color: #ffffff;
+  color: var(--dh-primary-fg);
 }
 .tk-dhcp-btn.is-current {
   border-color: var(--dh-blue);
@@ -366,6 +374,7 @@ body.theme-light .tk-dhcp {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   color: var(--dh-text);
 }
 .tk-dhcp-btitle small {
@@ -373,8 +382,14 @@ body.theme-light .tk-dhcp {
   font-size: 11px;
   color: var(--dh-muted);
 }
+.tk-dhcp-tbl-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .tk-dhcp-tbl {
   width: 100%;
+  min-width: 340px;
   border-collapse: collapse;
   font-size: 12px;
 }
@@ -387,10 +402,15 @@ body.theme-light .tk-dhcp {
   color: var(--dh-muted);
   font-weight: 700;
   background: var(--dh-sub);
+  white-space: nowrap;
 }
 .tk-dhcp-tbl td {
   font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 11.5px;
+}
+.tk-dhcp-tbl td:nth-child(1),
+.tk-dhcp-tbl td:nth-child(2) {
+  white-space: nowrap;
 }
 .tk-dhcp-tbl tr.is-hit td {
   color: var(--dh-green);
@@ -416,6 +436,14 @@ body.theme-light .tk-dhcp {
 }
 .tk-dhcp-log p:last-child {
   margin-bottom: 0 !important;
+}
+.tk-dhcp-log code {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 11.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--dh-code-bg);
+  color: var(--dh-blue);
 }
 @media (max-width: 820px) {
   .tk-dhcp-controls { grid-template-columns: 1fr; }
@@ -450,7 +478,7 @@ body.theme-light .tk-dhcp {
     <div class="tk-dhcp-field">
       <span class="tk-dhcp-label">02 物理换线动作</span>
       <select id="tk-dh-act" class="tk-dhcp-select" aria-label="物理换线动作">
-        <option value="pure">更换普通 RJ45 纯铜双绞线</option>
+        <option value="pure">更换普通 RJ45 纯铜双绞线（保留原网口/原扩展坞）</option>
         <option value="newchip" selected>换插另一条 Type-C 芯片网线 / 另一扩展坞</option>
       </select>
     </div>
@@ -461,7 +489,7 @@ body.theme-light .tk-dhcp {
         <option value="vlan">原交换机 · 误插进 VLAN 20 隔离网口</option>
         <option value="expired">原路由器 · 断网数日租约过期且原 IP 被占</option>
         <option value="newrouter">更换全新路由器（默认 192.168.31.0/24）</option>
-        <option value="nodhcp">孤立傻瓜交换机 / 断芯网线（无 DHCP 响应）</option>
+        <option value="nodhcp">孤立傻瓜交换机 / DHCP 隔绝或严重丢包（无响应）</option>
       </select>
     </div>
   </div>
@@ -470,7 +498,7 @@ body.theme-light .tk-dhcp {
       <span>换线前：<b id="tk-dh-old">A0:CE:C8:11:22:33 → 192.168.1.105</b></span>
       <span>换线后上报：<b id="tk-dh-new">A0:CE:C8:99:88:77 → 192.168.1.106</b></span>
     </div>
-    <span class="tk-dhcp-verdict is-changed" id="tk-dh-badge">内网 IP 发生改变（新网卡入网）</span>
+    <span class="tk-dhcp-verdict is-changed" id="tk-dh-badge">内网 IP 发生改变（新网卡芯片入网）</span>
   </div>
   <div class="tk-dhcp-pipe" id="tk-dh-pipe">
     <div class="tk-dhcp-step is-warn">① 新 USB 网卡芯片枚举</div>
@@ -484,27 +512,29 @@ body.theme-light .tk-dhcp {
         <span>路由器 DHCP 租约账本（Lease Table）</span>
         <small id="tk-dh-pool">LAN: 192.168.1.1/24</small>
       </div>
-      <table class="tk-dhcp-tbl">
-        <thead>
-          <tr>
-            <th>客户端标识 / MAC</th>
-            <th>分配 IP</th>
-            <th>租约状态</th>
-          </tr>
-        </thead>
-        <tbody id="tk-dh-tbody">
-          <tr>
-            <td>A0:CE:C8:11:22:33</td>
-            <td>192.168.1.105</td>
-            <td>旧线租约保留（余 23h）</td>
-          </tr>
-          <tr class="is-new">
-            <td>A0:CE:C8:99:88:77</td>
-            <td>192.168.1.106</td>
-            <td>★ 新芯片线首次分配</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="tk-dhcp-tbl-wrap">
+        <table class="tk-dhcp-tbl">
+          <thead>
+            <tr>
+              <th>客户端标识 / MAC</th>
+              <th>分配 IP</th>
+              <th>租约状态</th>
+            </tr>
+          </thead>
+          <tbody id="tk-dh-tbody">
+            <tr>
+              <td>A0:CE:C8:11:22:33</td>
+              <td>192.168.1.105</td>
+              <td>原网卡租约保留（尚未过期）</td>
+            </tr>
+            <tr class="is-new">
+              <td>A0:CE:C8:99:88:77</td>
+              <td>192.168.1.106</td>
+              <td>★ 新芯片线首次分配</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
     <div class="tk-dhcp-box">
       <div class="tk-dhcp-btitle">
@@ -512,8 +542,8 @@ body.theme-light .tk-dhcp {
         <small id="tk-dh-mode">INIT → DORA</small>
       </div>
       <div class="tk-dhcp-log" id="tk-dh-log">
-        <p><strong>硬件层变化：</strong>新换上的 Type-C 转接线插头内焊有独立的 USB 网卡芯片，上报 MAC 从 <code>A0:CE:C8:11:22:33</code> 变为 <code>A0:CE:C8:99:88:77</code>。</p>
-        <p><strong>账本核验结果：</strong>原路由器账本里查不到这串新 MAC，且旧线的 <code>192.168.1.105</code> 仍在有效期内，因此按新设备走完整 DORA 流程下发 <code>192.168.1.106</code>。</p>
+        <p><strong>硬件层真相：</strong>换插了内置独立 USB 网卡芯片的 Type-C 转接线/扩展坞，系统枚举出全新外置网卡，上报的物理 MAC 从 <code>A0:CE:C8:11:22:33</code> 变为 <code>A0:CE:C8:99:88:77</code>。</p>
+        <p><strong>账本核验结果：</strong>路由器在租约表里找不到这串新 MAC，且原地址 <code>192.168.1.105</code> 仍在有效期内归旧网卡持有，因此按全新设备走完整 <code>DORA</code> 下发 <code>192.168.1.106</code>。</p>
       </div>
     </div>
   </div>
@@ -550,32 +580,66 @@ body.theme-light .tk-dhcp {
     while (timers.length) clearTimeout(timers.pop());
   }
 
+  function appendFormattedText(parent, text) {
+    var parts = text.split(/(`[^`]+`)/g);
+    parts.forEach(function (part) {
+      if (part.length >= 2 && part.charAt(0) === '`' && part.charAt(part.length - 1) === '`') {
+        var code = document.createElement('code');
+        code.textContent = part.slice(1, -1);
+        parent.appendChild(code);
+      } else if (part) {
+        parent.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
   function compute() {
     var hw = elHw.value;
     var act = elAct.value;
     var net = elNet.value;
 
+    /* 阶段一：正交判定硬件连接、MAC 变化与客户端初始状态 */
     var oldMac = hw === 'onboard' ? '00:E0:4C:68:0A:11' : (hw === 'mapt' ? '54:EE:75:30:40:50' : 'A0:CE:C8:11:22:33');
     var oldIp = hw === 'typec' ? '192.168.1.105' : '192.168.1.102';
     var macChanged = false;
+    var isMaptSwap = false;
     var newMac = oldMac;
+    var hwDesc = '';
 
     if (act === 'newchip') {
       if (hw === 'mapt') {
         macChanged = false;
-        newMac = '54:EE:75:30:40:50';
+        isMaptSwap = true;
+        newMac = oldMac;
+        hwDesc = '虽然换插了另一台兼容扩展坞，但商用本 BIOS 开启了 MAC 直通，驱动仍以机身专属直通 MAC 覆盖扩展坞芯片';
+      } else if (hw === 'onboard') {
+        macChanged = true;
+        newMac = 'A0:CE:C8:99:88:77';
+        hwDesc = '从主板 RJ45 口改插到了内置独立芯片的 Type-C 转接线/扩展坞，系统枚举出全新外置网卡';
       } else {
         macChanged = true;
         newMac = 'A0:CE:C8:99:88:77';
+        hwDesc = '换插了另一条内置独立 USB 网卡芯片的 Type-C 转接线/扩展坞，系统枚举出全新外置网卡';
+      }
+    } else {
+      macChanged = false;
+      newMac = oldMac;
+      if (hw === 'onboard') {
+        hwDesc = '主板板载 RJ45 网卡未变，仅替换了 L1 普通纯铜双绞线';
+      } else if (hw === 'mapt') {
+        hwDesc = '保留原扩展坞未拔出，仅更换其 RJ45 侧的普通纯铜双绞线，上报直通 MAC 不变';
+      } else {
+        hwDesc = '保留原 Type-C 扩展坞未拔出（内置芯片未变），仅更换其 RJ45 侧的普通纯铜双绞线';
       }
     }
 
+    /* 阶段二：叠加网络与路由器状态，联合生成协议路径、账本与解读 */
     var newIp = oldIp;
     var verdictCls = 'is-same';
     var verdictText = '内网 IP 保持不变';
     var stepTone = 'is-ok';
     var poolText = 'LAN: 192.168.1.1/24';
-    var modeText = 'INIT-REBOOT';
+    var modeText = 'INIT-REBOOT → ACK';
     var steps = [];
     var rows = [];
     var logs = [];
@@ -588,58 +652,119 @@ body.theme-light .tk-dhcp {
       poolText = '未检测到可用 DHCP Server';
       modeText = 'RFC 3927 APIPA';
       steps = [
-        '① 物理网口载波亮起',
+        macChanged ? '① 新芯片枚举且载波亮起' : (isMaptSwap ? '① 直通 MAC 接管新坞且亮灯' : '① 物理网口载波亮起 (Link Up)'),
         '② 连续广播 DHCPDISCOVER',
         '③ 超时未收到任何 OFFER',
         '④ 自拟 169.254.84.19/16'
       ];
       rows = [
-        { cls: '', mac: '（无服务器响应）', ip: '—', state: '上联链路未通达路由器' }
+        { cls: '', mac: '（无服务器响应）', ip: '—', state: '上联链路未通达可用 DHCP 服务' }
       ];
       logs = [
-        ['故障定位：', '网卡虽检测到物理电信号，但广播出去的 DHCPDISCOVER 石沉大海（常见于交换机未接上层主路由、VLAN 配错放行规则或网线部分线芯断路）。'],
-        ['系统兜底：', '操作系统按 RFC 3927 自动生成 169.254.x.x 链路本地地址，无默认网关，无法访问外网。']
+        ['故障定位：', hwDesc + '。物理口虽正常 Link Up，但广播出去的 `DHCPDISCOVER` 石沉大海（常见于孤立交换机、路由器 DHCP 关闭/地址池耗尽、VLAN 隔离或严重丢包线缆）。'],
+        ['系统兜底：', '操作系统按 `RFC 3927` 自动生成 `169.254.x.x` 链路本地地址，无默认网关，无法访问外网。']
       ];
     } else if (net === 'newrouter') {
       newIp = '192.168.31.100';
       verdictCls = 'is-changed';
-      verdictText = '内网 IP 改变（更换路由器管家）';
+      verdictText = macChanged ? '内网 IP 改变（新网卡芯片 + 更换新路由器）' : '内网 IP 改变（更换路由器管家）';
       stepTone = 'is-warn';
       poolText = '新路由 LAN: 192.168.31.1/24';
-      modeText = 'NAK / INIT → DORA';
-      steps = [
-        '① 接入新路由器 LAN 口',
-        '② 旧网段请求遭拒或超时',
-        '③ 重发 DISCOVER 获 .31.100',
-        '④ REQUEST → ACK 写入新账本'
-      ];
+      if (macChanged) {
+        modeText = 'INIT → DORA';
+        steps = [
+          '① 枚举新芯片网卡接入新路由',
+          '② 新网卡首次广播 DISCOVER',
+          '③ 新路由空白账本提议 .31.100',
+          '④ REQUEST → ACK 写入新账本'
+        ];
+      } else {
+        modeText = isMaptSwap ? 'INIT / NAK → DORA' : 'DHCPNAK → DORA';
+        steps = [
+          isMaptSwap ? '① 直通 MAC 接入新路由 LAN 口' : '① 原网卡接入新路由 LAN 口',
+          isMaptSwap ? '② 新路由查无旧账且网段不符' : '② 请求旧网段遭拒或超时',
+          '③ 重发 DISCOVER 获配 .31.100',
+          '④ REQUEST → ACK 写入新账本'
+        ];
+      }
       rows = [
         { cls: 'is-new', mac: newMac, ip: newIp, state: '★ 新路由器空白账本首号分配' }
       ];
       logs = [
-        ['网段与账本双重置：', '新路由器默认采用 192.168.31.0/24 子网，且内部 DHCP 租约账本完全空白，不继承旧路由器的历史发放记录。'],
-        ['固化建议：', '若有 NAS 或本地服务，只需将新路由 LAN 口改回 192.168.1.1 并在后台添加 IP-MAC 静态保留即可恢复原地址。']
+        ['硬件与网段变化：', hwDesc + (macChanged ? '，上报 MAC 已变为 `' + newMac + '`' : '，上报 MAC 仍为 `' + newMac + '`') + '；同时新路由器默认采用 `192.168.31.0/24` 子网且租约账本完全空白。'],
+        ['固化建议：', '若有 NAS 或本地服务，只需将新路由 LAN 口改回 `192.168.1.1` 并在后台添加 IP-MAC 静态保留即可恢复原地址' + (macChanged ? '（注意换用新芯片线后需按新 MAC 重新绑定）' : '') + '。']
       ];
     } else if (net === 'vlan') {
       newIp = '192.168.20.101';
       verdictCls = 'is-changed';
-      verdictText = '内网 IP 改变（跨入 VLAN 20 新子网）';
+      verdictText = macChanged ? '内网 IP 改变（新芯片网卡 + 跨入 VLAN 20）' : '内网 IP 改变（跨入 VLAN 20 新子网）';
       stepTone = 'is-warn';
       poolText = 'VLAN 20: 192.168.20.1/24';
-      modeText = 'DHCPNAK → DORA';
-      steps = [
-        '① 插入 VLAN 20 交换机口',
-        '② 请求旧 IP 收到 DHCPNAK',
-        '③ 退回 INIT 重发 DISCOVER',
-        '④ 获配新网段 192.168.20.101'
-      ];
+      if (macChanged) {
+        modeText = 'INIT → DORA';
+        steps = [
+          '① 枚举新网卡并接入 VLAN 20',
+          '② 无旧缓存，直接发 DISCOVER',
+          '③ VLAN 20 网关提议 .20.101',
+          '④ REQUEST → ACK 落入新子网'
+        ];
+      } else {
+        modeText = 'DHCPNAK → DORA';
+        steps = [
+          isMaptSwap ? '① 直通 MAC 新坞接入 VLAN 20' : '① 原网卡插入 VLAN 20 网口',
+          '② 请求旧网段 IP 收到 DHCPNAK',
+          '③ 退回 INIT 重发 DISCOVER',
+          '④ 获配新网段 192.168.20.101'
+        ];
+      }
       rows = [
-        { cls: 'is-new', mac: newMac, ip: newIp, state: '★ VLAN 20 地址池重新下发' }
+        { cls: 'is-new', mac: newMac, ip: newIp, state: '★ VLAN 20 地址池下发' }
       ];
       logs = [
-        ['广播域切换：', '即便使用纯铜网线且网卡 MAC 未变，但换插的面板端口属于 VLAN 20 子网（192.168.20.0/24）。'],
-        ['协议纠偏：', '网关发现客户端请求的 192.168.1.x 不属于当前子网，立即回复 DHCPNAK 强制打回，触发重走 DORA 领取新网段地址。']
+        ['硬件与广播域切换：', hwDesc + (macChanged ? '，上报 MAC 已变为 `' + newMac + '`；同时' : '，上报 MAC（`' + newMac + '`）虽未改变，但') + '换插的面板端口属于独立的 `VLAN 20` 子网（`192.168.20.0/24`）。'],
+        ['协议路径解读：', macChanged
+          ? '新枚举的 USB 网卡本地并无旧租约记录，系统直接以 `INIT` 状态在 `VLAN 20` 内发起完整 `DORA`，获配新网段地址 `192.168.20.101`。'
+          : '客户端尝试沿用原 `192.168.1.x` 地址时，`VLAN 20` 网关判定子网不符，立即回复 `DHCPNAK` 打回重走 `DORA`，最终下发 `192.168.20.101`。']
       ];
+    } else if (net === 'expired') {
+      newIp = '192.168.1.118';
+      verdictCls = 'is-changed';
+      stepTone = 'is-warn';
+      if (macChanged) {
+        verdictText = '内网 IP 改变（新网卡入网且旧号已过期被占）';
+        modeText = 'INIT → DORA';
+        steps = [
+          '① 离线多日后枚举新芯片网卡',
+          '② 陌生 MAC 广播 DHCPDISCOVER',
+          '③ 原号已被他机占用，提议 .118',
+          '④ REQUEST → ACK 落账新号'
+        ];
+        rows = [
+          { cls: '', mac: 'DC:A6:32:77:88:99', ip: oldIp, state: '旧线租约已过期，已被他机抢占' },
+          { cls: 'is-new', mac: newMac, ip: newIp, state: '★ 新芯片网卡分配空闲新号' }
+        ];
+        logs = [
+          ['双重变化叠加：', hwDesc + '，上报 MAC 变为 `' + newMac + '`；与此同时，原网卡（`' + oldMac + '`）的旧租约也已过期，原地址 `' + oldIp + '` 已被局域网其他设备领走。'],
+          ['账本核验结果：', '面对这串全新的 MAC，路由器按全新入网设备走完整 `DORA`，从剩余空闲地址池中分配了 `192.168.1.118`。']
+        ];
+      } else {
+        verdictText = '内网 IP 改变（旧租期耗尽且原号被占）';
+        modeText = 'DHCPNAK → DORA';
+        steps = [
+          isMaptSwap ? '① 直通 MAC 离线数日后重连' : '① 原网卡离线数日后插线重连',
+          '② 请求原 IP 收到 DHCPNAK',
+          '③ 退回 INIT 重发 DISCOVER',
+          '④ 获配空闲地址 192.168.1.118'
+        ];
+        rows = [
+          { cls: '', mac: 'DC:A6:32:77:88:99', ip: oldIp, state: '原租约已过期，已被他机抢占' },
+          { cls: 'is-new', mac: newMac, ip: newIp, state: '★ 旧号已失，改派新空闲号' }
+        ];
+        logs = [
+          ['租期与地址池竞争：', hwDesc + '，上报 MAC（`' + newMac + '`）并未改变；但因设备离线超过租期且地址池紧张，原 `' + oldIp + '` 已被其他新入网设备抢占。'],
+          ['协议路径解读：', '路由器回复 `DHCPNAK` 拒绝续用旧地址，客户端随即退回 `INIT` 状态重发 `DHCPDISCOVER`，走完完整 `DORA` 流程后获配空闲地址 `192.168.1.118`。']
+        ];
+      }
     } else if (macChanged) {
       newIp = '192.168.1.106';
       verdictCls = 'is-changed';
@@ -657,55 +782,42 @@ body.theme-light .tk-dhcp {
         { cls: 'is-new', mac: newMac, ip: newIp, state: '★ 新芯片线首次分配' }
       ];
       logs = [
-        ['硬件层真相：', (hw === 'onboard' ? '你从主板 RJ45 口改插到了带芯片的 Type-C 转接网线上' : '新换上的 Type-C 转接线/扩展坞内含独立的 USB 网卡芯片') + '，上报的物理 MAC 变成了 ' + newMac + '。'],
-        ['账本核验结果：', '路由器在租约表里找不到这串新 MAC，而原地址 ' + oldIp + ' 仍归旧 MAC 持有，于是按全新设备走 DORA 分配了 ' + newIp + '。']
-      ];
-    } else if (net === 'expired') {
-      newIp = '192.168.1.118';
-      verdictCls = 'is-changed';
-      verdictText = '内网 IP 改变（旧租期耗尽且原号被占）';
-      stepTone = 'is-warn';
-      modeText = 'DHCPNAK → DORA';
-      steps = [
-        '① 长时间离线后插线重连',
-        '② 请求原 IP 发现已被占用',
-        '③ 路由器拒绝并重发 OFFER',
-        '④ 改领空闲地址 .1.118'
-      ];
-      rows = [
-        { cls: '', mac: 'DC:A6:32:77:88:99', ip: oldIp, state: '已被局域网其他设备抢占' },
-        { cls: 'is-new', mac: newMac, ip: newIp, state: '★ 旧租过期，改派新空闲号' }
-      ];
-      logs = [
-        ['租期与池竞争：', '网卡 MAC（' + newMac + '）虽然没变，但设备断网时间超过了租期上限，且期间局域网地址池紧张，原 ' + oldIp + ' 已被其他新入网设备领走。'],
-        ['处理结果：', '路由器无法再把旧地址发回给你，只能从剩余空闲池中重新指派 ' + newIp + '。']
+        ['硬件层真相：', hwDesc + '，上报的物理 MAC 从 `' + oldMac + '` 变为 `' + newMac + '`。'],
+        ['账本核验结果：', '路由器在租约表里找不到这串新 MAC，且原地址 `' + oldIp + '` 仍在有效期内归旧网卡持有，因此按全新设备走完整 `DORA` 分配了 `' + newIp + '`。']
       ];
     } else {
       newIp = oldIp;
       verdictCls = 'is-same';
-      verdictText = hw === 'mapt' && act === 'newchip'
+      verdictText = isMaptSwap
         ? '内网 IP 保持不变（BIOS MAC 直通生效）'
         : '内网 IP 保持不变（命中有效租约）';
       stepTone = 'is-ok';
-      modeText = 'INIT-REBOOT → ACK';
-      steps = [
-        hw === 'mapt' && act === 'newchip' ? '① 直通 MAC 覆盖新扩展坞' : '① 纯铜换线，网卡芯片未变',
-        '② 广播 DHCPREQUEST 续用原号',
-        '③ 路由器查账本命中有效记录',
-        '④ 秒回 DHCPACK 继续使用'
-      ];
+      modeText = isMaptSwap ? 'MAPT → 命中原租约 ACK' : 'INIT-REBOOT → ACK';
+      steps = isMaptSwap
+        ? [
+            '① 直通 MAC 覆盖新扩展坞',
+            '② 携原直通 MAC 向路由寻址',
+            '③ 路由器查账本命中有效记录',
+            '④ 回复 DHCPACK 续用原地址'
+          ]
+        : [
+            '① 更换 L1 纯铜线，网卡芯片未变',
+            '② 广播 DHCPREQUEST 续用原号',
+            '③ 路由器查账本命中有效记录',
+            '④ 毫秒级回 DHCPACK 维持原号'
+          ];
       rows = [
         { cls: 'is-hit', mac: newMac, ip: newIp, state: '✓ 命中有效租约 · 刷新倒计时' }
       ];
-      if (hw === 'mapt' && act === 'newchip') {
+      if (isMaptSwap) {
         logs = [
-          ['企业直通黑科技：', '虽然你换插了另一台扩展坞，但商用本 BIOS 开启了 MAC Address Pass-Through，强制用机身专属 MAC（' + newMac + '）覆盖了扩展坞内置芯片地址。'],
-          ['账本无缝续接：', '路由器看到的依然是老熟人 MAC，直接回复 DHCPACK 放行原地址 ' + newIp + '，跨工位移动办公零感知。']
+          ['企业直通黑科技：', hwDesc + '（`' + newMac + '`）。'],
+          ['账本无缝续接：', '路由器查账本发现依然是老熟人 MAC 且原租约有效，直接下发原地址 `' + newIp + '`，跨工位移动办公零感知。']
         ];
       } else {
         logs = [
-          ['L1 无源介质替换：', '普通 RJ45 双绞线只是纯铜导线，不带任何芯片。换线后参与通信的依然是原网卡（' + newMac + '）。'],
-          ['快速核验放行：', '客户端进入 INIT-REBOOT 状态直接请求续用 ' + newIp + '，路由器核对租约账本命中有效记录，毫秒级回 ACK 维持原 IP 不变。']
+          ['L1 无源介质替换：', hwDesc + '，参与通信的依然是原网卡（`' + newMac + '`）。'],
+          ['快速核验放行：', '客户端进入 `INIT-REBOOT` 状态直接请求续用 `' + newIp + '`，路由器核对租约账本命中有效记录，毫秒级回 `DHCPACK` 维持原 IP 不变。']
         ];
       }
     }
@@ -757,7 +869,7 @@ body.theme-light .tk-dhcp {
         var st = document.createElement('strong');
         st.textContent = pair[0];
         p.appendChild(st);
-        p.appendChild(document.createTextNode(pair[1]));
+        appendFormattedText(p, pair[1]);
         elLog.appendChild(p);
       });
     }
@@ -829,9 +941,9 @@ body.theme-light .tk-dhcp {
 
 不用拆开网线外壳，你现在就可以打开系统终端，用两行自带命令亲眼核实自己电脑的有线网口究竟是“主板板载芯片”还是“外接线缆芯片”，并查看当前租约的精确到期时刻：
 
-### 1. Windows 10 / 11（PowerShell 或 CMD）
+### 1. Windows 10 / 11（CMD / PowerShell）
 
-按下 `Win + R` 输入 `cmd` 回车，执行：
+按下 `Win + R` 输入 `cmd`（或打开 Windows Terminal / PowerShell）回车，执行：
 
 ```cmd
 ipconfig /all
@@ -840,24 +952,34 @@ ipconfig /all
 在输出的有线以太网适配器段落中，重点核对以下四行：
 
 * **描述 (Description)**：
-  * 若显示 `Realtek PCIe GbE Family Controller` 或 `Intel(R) Ethernet Connection` —— 带有 `PCIe` 字样，代表**焊在主板上的板载有线网卡**，换普通双绞线不会改变 MAC 与 IP；
-  * 若显示 `Realtek USB GbE Family Controller` 或 `ASIX AX88179 USB 3.0 to Gigabit Ethernet` —— 带有 **`USB`** 字样，实锤**网卡芯片藏在你的 Type-C 转接线或扩展坞里**，换一根转接线就会换一串物理地址！
+    * 若带有 **`USB`** 字样（如 `Realtek USB GbE Family Controller`、`ASIX AX88179 USB 3.0 to Gigabit Ethernet`），一锤定音说明**网卡芯片藏在外部 Type-C 转接线或扩展坞里**，换线就会换一串物理地址；
+    * 若显示 `Realtek PCIe GbE Family Controller` 或 `Intel(R) Ethernet Connection I219-V` 等，常见为主板板载有线网卡；但需注意一个小盲区——**雷电（Thunderbolt / USB4）扩展坞内置的 PCIe 网卡（如 `Intel I225`）描述里同样不含 `USB` 字样**。最绝对的判别法是**拔下扩展坞或转接线再看一次 `ipconfig /all`**：只要该适配器条目随之消失，MAC 就长在外部配件上。
 * **物理地址 (Physical Address)**：当前向路由器亮出的 6 字节 MAC 地址。
 * **DHCP 服务器 (DHCP Server)**：给你发号的路由器管家地址（如 `192.168.1.1`）。
 * **获得租约的时间 / 租约过期的时间**：精确到秒的租约起止账期（过半即自动触发 `T1` 静默续租）。
 
-若换插了不同 VLAN 的网口或排障完 `169.254.x.x` 故障后希望立即重拿地址，可手动释放并重新申请租约（**注意**：请勿在远程桌面连接中单独执行 `release`，否则释放瞬间远程会话会直接断开，应使用 `&` 连写一气呵成）：
+若换插了不同 VLAN 的网口或排障完 `169.254.x.x` 故障后希望立即重拿地址，可手动释放并重新申请租约（注意 **CMD 与 PowerShell 的命令连接符不同**，且推荐指定网卡名避免把正在使用的 Wi-Fi 一并释放）：
 
 ```cmd
-ipconfig /release & ipconfig /renew
+:: 命令提示符 (CMD) 写法（用 & 顺序拼接）
+ipconfig /release "以太网" & ipconfig /renew "以太网"
 ```
+
+```powershell
+# PowerShell 写法（用 ; 顺序拼接；& 在 PowerShell 中是调用运算符，直接照抄 CMD 会报错）
+ipconfig /release "以太网"; ipconfig /renew "以太网"
+```
+
+> **适配器名称提示**：使用 Type-C / USB 外置网卡或扩展坞时，Windows 往往会将其编号为 `"以太网 2"`、`"以太网 3"`（英文系统为 `"Ethernet 2"`），请把上方引号中的 `"以太网"` 替换为 `ipconfig /all` 里实际显示的适配器标题名称。
+>
+> **远程桌面（RDP）操作提醒**：切勿在远程会话中单独执行 `/release` 而不连写 `/renew`；此外，如果此次换口跨入了新 VLAN 或新网段，即使连写成功，只要 `/renew` 分配到了**新 IP**，当前 RDP 会话依然会断开，需要改用新地址重新连接。
 
 ### 2. macOS 系统
 
 打开「终端（Terminal）」，依次运行以下两条命令：
 
 ```bash
-# 1. 列出所有物理网络硬件端口，一眼区分内置网口与 USB 扩展坞网卡（记下对应的 Device 名如 en5）
+# 1. 列出所有物理网络硬件端口，一眼区分内置网口与 USB/雷电扩展坞网卡（记下对应的 Device 名如 en5）
 networksetup -listallhardwareports
 
 # 2. 直接透视路由器最近一次发给该网口的原始 DHCPACK 报文内容（将 en5 替换为实际设备名）
