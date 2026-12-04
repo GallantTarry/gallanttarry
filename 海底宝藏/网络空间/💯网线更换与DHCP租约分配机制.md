@@ -712,11 +712,11 @@ body.theme-light .tk-dhcp {
           '④ REQUEST → ACK 落入新子网'
         ];
       } else {
-        modeText = 'DHCPNAK → DORA';
+        modeText = isMaptSwap ? 'INIT / NAK → DORA' : 'DHCPNAK → DORA';
         steps = [
           isMaptSwap ? '① 直通 MAC 新坞接入 VLAN 20' : '① 原网卡插入 VLAN 20 网口',
-          '② 请求旧网段 IP 收到 DHCPNAK',
-          '③ 退回 INIT 重发 DISCOVER',
+          isMaptSwap ? '② 新适配器寻址或旧网段遭 NAK' : '② 请求旧网段 IP 收到 DHCPNAK',
+          isMaptSwap ? '③ 在 VLAN 20 发起完整 DORA' : '③ 退回 INIT 重发 DISCOVER',
           '④ 获配新网段 192.168.20.101'
         ];
       }
@@ -727,7 +727,9 @@ body.theme-light .tk-dhcp {
         ['硬件与广播域切换：', hwDesc + (macChanged ? '，上报 MAC 已变为 `' + newMac + '`；同时' : '，上报 MAC（`' + newMac + '`）虽未改变，但') + '换插的面板端口属于独立的 `VLAN 20` 子网（`192.168.20.0/24`）。'],
         ['协议路径解读：', macChanged
           ? '新枚举的 USB 网卡本地并无旧租约记录，系统直接以 `INIT` 状态在 `VLAN 20` 内发起完整 `DORA`，获配新网段地址 `192.168.20.101`。'
-          : '客户端尝试沿用原 `192.168.1.x` 地址时，`VLAN 20` 网关判定子网不符，立即回复 `DHCPNAK` 打回重走 `DORA`，最终下发 `192.168.20.101`。']
+          : (isMaptSwap
+              ? '虽然上报的直通 MAC 未变，但换插新扩展坞常被系统识别为新适配器实例直接从 `INIT` 发起 `DORA`（若沿用旧缓存请求 `192.168.1.x` 也会被 `VLAN 20` 网关以 `DHCPNAK` 打回），最终获配 `192.168.20.101`。'
+              : '客户端尝试沿用原 `192.168.1.x` 地址时，`VLAN 20` 网关判定子网不符，立即回复 `DHCPNAK` 打回重走 `DORA`，最终下发 `192.168.20.101`。')]
       ];
     } else if (net === 'expired') {
       newIp = '192.168.1.118';
@@ -1002,15 +1004,22 @@ sudo ipconfig set en5 DHCP
 # 1. 查看各网卡 IPv4 地址、是否由 DHCP 动态分配（dynamic 标记）及剩余有效秒数（valid_lft）
 ip -4 addr show
 
-# 2. 若使用外置 Type-C 网卡或扩展坞，可直接查看 USB 总线上挂载的网卡芯片型号
+# 2. 查看有线网卡芯片型号：USB 转接线/扩展坞查 USB 总线，板载网卡及雷电/USB4 PCIe 扩展坞查 PCIe 总线
 lsusb
+lspci | grep -iE 'eth|net'
 
-# 3. 若换口或排障后需手动重新触发 DHCP 续约/重领（按系统网络管理器二选一，将 eth0 替换为实际接口名）
-sudo nmcli device reapply eth0      # NetworkManager（桌面版 / RHEL / Fedora 常见）
-sudo networkctl renew eth0          # systemd-networkd（Ubuntu Server 常见）
+# 3. 若换口或排障后需手动重新触发 DHCP 续约/重领（按系统网络管理器二选一）
+# NetworkManager（桌面版 / RHEL / Fedora 常见）：先查连接名，再重新激活连接以完整重领租约
+nmcli connection show
+sudo nmcli connection up "<连接名>"
+
+# systemd-networkd（Ubuntu Server 常见，将 eth0 替换为实际接口名）
+sudo networkctl renew eth0
 ```
 
 在 `ip -4 addr show` 输出中，`inet 192.168.1.102/24 brd ... scope global dynamic` 下方的 `valid_lft 82410sec` 就是内核正在实时倒计时的当前 DHCP 租约剩余秒数。
+
+> **SSH 远程操作提醒**：通过 SSH 远程管理 Linux 主机时，若换口或重领后网卡拿到了**新 IP**，当前 SSH 会话同样会断开，需改用新地址重连；在纯本地终端排障时，若网卡此前因接入无 DHCP 的孤立口而处于失败/未激活状态，相比仅对已激活设备热重载配置的 `nmcli device reapply`，直接执行 `sudo nmcli connection up "<连接名>"`（或先 `sudo nmcli device disconnect eth0 && sudo nmcli device connect eth0`）能更稳妥地重新走完完整 DHCP 流程。
 
 ---
 
@@ -1018,4 +1027,4 @@ sudo networkctl renew eth0          # systemd-networkd（Ubuntu Server 常见）
 
 * **DHCPv4 核心协议与配置选项**：[RFC 2131 — Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131.html)、[RFC 2132 — DHCP Options and BOOTP Vendor Extensions（含 Option 12 主机名、Option 50 请求地址与 Option 61 客户端标识符）](https://www.rfc-editor.org/rfc/rfc2132.html)
 * **客户端标识与地址冲突防护**：[RFC 4361 — Node-specific Client Identifiers for DHCPv4](https://www.rfc-editor.org/rfc/rfc4361.html)、[RFC 5227 — IPv4 Address Conflict Detection](https://www.rfc-editor.org/rfc/rfc5227.html)、[RFC 3927 — Dynamic Configuration of IPv4 Link-Local Addresses (`169.254.0.0/16`)](https://www.rfc-editor.org/rfc/rfc3927.html)
-* **地址空间划分与 IPv6 自动寻址**：[RFC 1918 — Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918.html)、[RFC 6598 — Shared Address Space (CGNAT)](https://www.rfc-editor.org/rfc/rfc6598.html)、[RFC 4862 — IPv6 Stateless Address Autoconfiguration (SLAAC)](https://www.rfc-editor.org/rfc/rfc4862.html)、[RFC 8415 — Dynamic Host Configuration Protocol for IPv6 (DHCPv6)](https://www.rfc-editor.org/rfc/rfc8415.html)
+* **地址空间划分与 IPv6 自动寻址**：[RFC 1918 — Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918.html)、[RFC 6598 — Shared Address Space (CGNAT)](https://www.rfc-editor.org/rfc/rfc6598.html)、[RFC 4862 — IPv6 Stateless Address Autoconfiguration (SLAAC)](https://www.rfc-editor.org/rfc/rfc4862.html)、[RFC 7217 — A Method for Generating Semantically Opaque Interface Identifiers with IPv6 Stateless Address Autoconfiguration (SLAAC)](https://www.rfc-editor.org/rfc/rfc7217.html)、[RFC 8415 — Dynamic Host Configuration Protocol for IPv6 (DHCPv6)](https://www.rfc-editor.org/rfc/rfc8415.html)
