@@ -25,8 +25,9 @@
     </div>
     <p align="center" class="tk-hw-epigraph"><span class="tk-hw-spark">✦</span> <sub><i>"At its core, technology is a shared infrastructure belonging to all of humanity."</i></sub> <span class="tk-hw-spark">✦</span></p>
   </div>
-  <div class="tk-submit-box">
+ <div class="tk-submit-box">
     <p class="tk-submit-text">If you would also like to write an article, feel free to send it to <a href="mailto:w1961459892@gmail.com">w1961459892@gmail.com</a>. Any topic or field is welcome — it will be placed in <b>🌍</b> or another dedicated section.</p>
     <p class="tk-submit-link">💬 <a href="https://github.com/GallantTarry/gallanttarry/issues/11#issue-6438591184" target="_blank" rel="noopener noreferrer">Open Submissions · GitHub Issue #11 ↗</a></p>
+    <p class="tk-submit-tip" style="font-size: 0.82em; opacity: 0.7; margin-top: 8px;"><i>Tip: Even with tags or rigorous explanations, articles may become outdated or vary over time and updates — please verify carefully.</i></p>
   </div>
 </div>
