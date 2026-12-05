@@ -19,8 +19,13 @@ artist="Bob Dylan"
 cover="media/music/Blowin.jpg">
 </tukuai-audio>
 
-R2图床存储
+R2瓦片图存储
 ![星月夜](https://painting.xn--udsye.art/the-starry-night.png)
+![撑太阳伞的女人](https://painting.xn--udsye.art/woman-with-a-parasol.png)
+
+
+
+
 
 
 档标题严格处于 10～15 个字符区间
