@@ -19,6 +19,8 @@ artist="Bob Dylan"
 cover="media/music/Blowin.jpg">
 </tukuai-audio>
 
+R2图床存储
+![星月夜](https://painting.xn--udsye.art/the-starry-night.png)
 
 
 档标题严格处于 10～15 个字符区间
