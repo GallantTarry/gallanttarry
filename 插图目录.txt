@@ -22,6 +22,9 @@ cover="media/music/Blowin.jpg">
 R2瓦片图存储
 ![星月夜](https://painting.xn--udsye.art/the-starry-night.png)
 ![撑太阳伞的女人](https://painting.xn--udsye.art/woman-with-a-parasol.png)
+![戴珍珠耳环的少女](https://painting.xn--udsye.art/girl-with-a-pearl-earring.png)
+![神奈川冲浪里](https://painting.xn--udsye.art/the-great-wave-off-kanagawa.png)
+![吻](https://painting.xn--udsye.art/the-kiss.png)
 
 
 
