@@ -1,0 +1,24 @@
+Copyright (c) 2026 TuKuai (GallantTarry). All rights reserved.
+
+This repository makes its source code, articles, notes, and original media
+publicly visible on GitHub and the hosted site solely for viewing, reading,
+learning, and technical reference.
+
+Except for the third-party components and media noted below, NO license or
+permission is granted to copy, modify, publish, distribute, sublicense, sell,
+mirror, or re-host any part of this site, source code, original articles,
+visualizations, photography, or original assets—for commercial or non-commercial
+purposes—without prior written permission from the copyright holder.
+
+Note: Viewing and forking within GitHub remain governed by the GitHub Terms of
+Service, which does not grant any redistribution or deployment rights outside
+those platform terms.
+
+Third-Party Components & Assets:
+- Third-party front-end libraries and stylesheets under js/ and css/ (such as
+  Docsify and its plugins, Mermaid per js/mermaid.LICENSE, APlayer, DPlayer,
+  Chart.js, D3.js, MathJax, Prism, Viewer.js, and Spectral.js) remain subject
+  to their respective open-source licenses.
+- External linked icons/images, public-domain artworks, and any third-party
+  audio, video, or reference media files remain the property of their
+  respective copyright holders or public-domain sources.

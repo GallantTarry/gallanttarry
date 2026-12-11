@@ -1,0 +1,43 @@
+
+
+图片插入
+![网络设备图](../../media/the_birthday.jpg)
+
+网址插入
+[Markdown 探索与实践 - DIYgod](https://diygod.cc/unified-markdown/)
+
+视频插入
+<tukuai-player url="media/videos/XXX.mp4" title="XXX"></tukuai-player>
+
+
+音频插入
+
+<tukuai-audio
+url="media/music/Blowin.mp3"
+name="答案在风中飘"
+artist="Bob Dylan"
+cover="media/music/Blowin.jpg">
+</tukuai-audio>
+
+R2瓦片图存储
+![星月夜](https://painting.xn--udsye.art/the-starry-night.png)
+![撑太阳伞的女人](https://painting.xn--udsye.art/woman-with-a-parasol.png)
+![戴珍珠耳环的少女](https://painting.xn--udsye.art/girl-with-a-pearl-earring.png)
+![神奈川冲浪里](https://painting.xn--udsye.art/the-great-wave-off-kanagawa.png)
+![最后的晚餐](https://painting.xn--udsye.art/the-last-supper.jpg)
+![小街](https://painting.xn--udsye.art/the-little-street.png)
+![圣拉扎尔火车站](https://painting.xn--udsye.art/the-saint-lazare-station.png)
+![夜巡](https://painting.xn--udsye.art/the-night-watch.png)
+![浪子回头](https://painting.xn--udsye.art/the-return-of-the-prodigal-son.png)
+
+
+
+
+
+
+
+
+档标题严格处于 10～15 个字符区间
+
+
+
