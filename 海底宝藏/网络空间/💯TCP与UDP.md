@@ -2,6 +2,8 @@
 
 TCP 与 UDP 是计算机网络中最核心的两个传输层协议。为了理清它们与物理介质、IP 地址及应用层协议之间的关系，需要将这些概念放在网络分层的“上下级”框架中来理解。
 
+## 核心概念与协议分层
+
 ### 所属学科与协议层级
 
 TCP 和 UDP 属于**计算机网络（Computer Networking）**这门学科。具体来说，它们是网络通信标准中的**传输层（Transport Layer）**核心协议。
@@ -16,19 +18,19 @@ TCP 和 UDP 属于**计算机网络（Computer Networking）**这门学科。具
 
 HTTPS 与 TCP/UDP 之间是典型的分层协作关系。可以把整个网络传输过程类比为一个**庞大的跨国物流系统**：
 
-|**网络分层**|**扮演的角色**|**代表事物**|**作用**|
-|---|---|---|---|
-|**物理层/链路层**|**基础设施（马路、航道）**|网线、Wi-Fi、光纤|提供电信号或光信号传输的物理通道。|
-|**网络层**|**导航系统**|IP 地址|决定数据包从 A 主机如何经过层层路由器找到 B 主机。|
-|**传输层**|**物流派送员（老干部/莽汉）**|**TCP、UDP**|负责真正将数据跨网络从 A 搬运到 B。|
-|**应用层**|**包裹里的货物与包装**|**HTTPS**、HTTP、SSH|决定这些数据具体是网页、文件还是远程指令。|
+| **网络分层** | **扮演的角色** | **代表事物** | **作用** |
+| ----- | ----- | ----- | ----- |
+| **物理层/链路层** | **基础设施（马路、航道）** | 网线、Wi-Fi、光纤 | 提供电信号或光信号传输的物理通道。 |
+| **网络层** | **导航系统** | IP 地址 | 决定数据包从 A 主机如何经过层层路由器找到 B 主机。 |
+| **传输层** | **物流派送员（老干部/莽汉）** | **TCP、UDP** | 负责真正将数据跨网络从 A 搬运到 B。 |
+| **应用层** | **包裹里的货物与包装** | **HTTPS**、HTTP、SSH | 决定这些数据具体是网页、文件还是远程指令。 |
 
 **配合过程如下：**
 
 HTTPS 并不是用来替代传输层协议的，而是传输层的“大客户”。HTTPS 的核心作用是**给货物打包并上好密码锁（数据格式化与加密）**。在常见的 HTTP/1.1 和 HTTP/2 连接中，HTTPS 通常运行在 TLS 与 TCP 之上——它把打包好的加密数据交给底层稳重的 TCP（老干部），TCP 顺着网线或 Wi-Fi（马路），根据 IP 地址（导航），按顺序将数据送达。不过到了新一代的 **HTTP/3**，连接改走 **QUIC** 协议，而 QUIC 的数据包封装在 **UDP** 之中；因此看到 `https://` 也不能直接断定底层一定使用了 TCP。
 
-- **TCP 场景：** 例如使用 Spring Boot 编写常规 Web 接口或管理后台（走 HTTP/1.1 或 HTTP/2），最上层暴露给客户端的是 HTTP/HTTPS 协议，底层真正把数据库查询出的 JSON 数据可靠传输给前端的依然是 TCP。
-- **UDP 场景：** 反过来，在多人实时竞技游戏（如 FPS 射击游戏）或音视频通话中，角色移动、开火同步这类对延迟极度敏感的操作，底层通常会采用 UDP 这个“莽汉”高速发包，哪怕偶尔丢包也不会阻塞重传，因为画面的实时性大于一切。
+* **TCP 场景：** 例如使用 Spring Boot 编写常规 Web 接口或管理后台（走 HTTP/1.1 或 HTTP/2），最上层暴露给客户端的是 HTTP/HTTPS 协议，底层真正把数据库查询出的 JSON 数据可靠传输给前端的依然是 TCP。
+* **UDP 场景：** 反过来，在多人实时竞技游戏（如 FPS 射击游戏）或音视频通话中，角色移动、开火同步这类对延迟极度敏感的操作，底层通常会采用 UDP 这个“莽汉”高速发包，哪怕偶尔丢包也不会阻塞重传，因为画面的实时性大于一切。
 
 简而言之：**网线/Wi-Fi 是修好的路，IP 是导航，TCP/UDP 是路上跑的物流车，而 HTTPS 只是车厢里装的带密码锁的集装箱。**
 
@@ -88,6 +90,8 @@ public class UdpSender {
 }
 ```
 
+> 提示：若本机安装了 WSL、Docker 或其他虚拟网卡，`255.255.255.255` 广播有时会发往虚拟网卡导致 5 秒超时（`SocketTimeoutException`）。遇到无响应时，可将目标地址替换为当前局域网段广播地址（如 `192.168.1.255`），单机自测时也可直接改为 `127.0.0.1`。
+
 #### 2. 接收广播并回信（接收端）
 
 接收端在后台监听 8888 端口，收到广播后，顺着来信的 IP 与端口回复一条“我在”，将自己的 IP 暴露给发送端。
@@ -134,6 +138,8 @@ public class UdpReceiver {
 通过上面的 UDP 回信获取接收端 IP 后，即可进入文件传输阶段。这个阶段的特点是**一对一连接、丢包重传、按序交付**：传输途中如果丢包，TCP 会自动重传丢失的数据，并按顺序交给应用程序（当然，如果中途彻底断网且重传超时，TCP 也会报错中断，并不能无视断网硬传）。
 
 同时需要注意一个实战细节：接收端读到流结束（`read() == -1`），只说明发送端正常关闭了输出流，**并不自动等于整个文件都发全了**（例如 100 MB 的文件，发送端只写了 60 MB 就提前关闭输出，接收端照样会读到流结束）。因此在下面的代码里，发送端会先告知文件总大小，接收端核对字节数并成功落盘后，再回复“已收齐”确认回执。
+
+*(运行顺序：先在当前运行目录准备好测试文件 `my_video.mp4`，启动接收端的 `TcpServer` 监听端口，再运行发送端的 `TcpClient` 发起传输。)*
 
 #### 1. 服务端（文件接收端）
 
@@ -197,7 +203,7 @@ public class TcpServer {
 
 #### 2. 客户端（文件发送端）
 
-发送端填入第一阶段 `UdpSender` 获取的接收端 IP，主动连接其 `9999` 端口，先报文件大小、再传内容，最后等待接收端回复“已收齐”。
+发送端填入第一阶段 `UdpSender` 获取的接收端 IP，先确认本地待发送文件存在并打开文件流，再主动连接其 `9999` 端口，先报文件大小、再传内容，最后等待接收端回复“已收齐”。
 
 ```java
 import java.io.DataInputStream;
@@ -213,9 +219,15 @@ public class TcpClient {
         // 待发送文件路径（此处使用相对路径，实际运行时可替换为目标文件绝对路径）
         File file = new File("my_video.mp4");
 
-        // 根据接收端的 IP 和端口发起 TCP 连接（三次握手）
-        try (Socket socket = new Socket(receiverIp, 9999);
-             FileInputStream fileIn = new FileInputStream(file);
+        // 先校验本地文件是否就绪，避免建立空连接后瞬间断开导致服务端抛 EOFException
+        if (!file.exists() || !file.isFile()) {
+            System.err.println("待发送文件不存在或不是有效文件：" + file.getAbsolutePath());
+            return;
+        }
+
+        // 先打开本地文件流，确认可读后再根据接收端的 IP 和端口发起 TCP 连接（三次握手）
+        try (FileInputStream fileIn = new FileInputStream(file);
+             Socket socket = new Socket(receiverIp, 9999);
              DataOutputStream out = new DataOutputStream(socket.getOutputStream());
              DataInputStream in = new DataInputStream(socket.getInputStream())) {
 
@@ -245,17 +257,17 @@ public class TcpClient {
 
 ### 核心差别总结表
 
-|**特性**|**Java 中的 UDP（DatagramSocket）**|**Java 中的 TCP（Socket / ServerSocket）**|
-|---|---|---|
-|**连接机制**|无连接。装进数据包（`DatagramPacket`）直接发送。|面向连接。必须通过 `accept()` 和 `new Socket()` 完成握手后才能传输。|
-|**数据形态**|**数据报（Datagram）**：像信件，一封一封独立收发。|**字节流（Stream）**：像水管，无消息边界，按字节连续收发。|
-|**可靠性**|不保证可靠交付。丢包不重传，到达顺序可能乱序。|可靠字节流。自动重传丢失的数据，并按序交给应用（文件是否传全仍需应用层核对）。|
-|**应用场景**|局域网设备发现、游戏实时同步、音视频通话、QUIC（HTTP/3）底层承载。|大文件传输、常规 Web 接口（HTTP/1.1、HTTP/2）、数据库连接。|
+| **特性** | **Java 中的 UDP（DatagramSocket）** | **Java 中的 TCP（Socket / ServerSocket）** |
+| ----- | ----- | ----- |
+| **连接机制** | 无连接。装进数据包（`DatagramPacket`）直接发送。 | 面向连接。必须通过 `accept()` 和 `new Socket()` 完成握手后才能传输。 |
+| **数据形态** | **数据报（Datagram）**：像信件，一封一封独立收发。 | **字节流（Stream）**：像水管，无消息边界，按字节连续收发。 |
+| **可靠性** | 不保证可靠交付。丢包不重传，到达顺序可能乱序。 | 可靠字节流。自动重传丢失的数据，并按序交给应用（文件是否传全仍需应用层核对）。 |
+| **应用场景** | 局域网设备发现、游戏实时同步、音视频通话、QUIC（HTTP/3）底层承载。 | 大文件传输、常规 Web 接口（HTTP/1.1、HTTP/2）、数据库连接。 |
 
 在 Spring Boot 等 Web 框架中，常规 HTTP/1.1 或 HTTP/2 请求底层的 TCP 读写已由 Tomcat 等 Web 容器封装完毕，开发者无需手动操作 `Socket` 和 `InputStream`，只需通过 `@RestController` 编写上传下载接口即可。但局域网 UDP 广播发现设备的逻辑，通常仍需在后台单独开启线程运行 `DatagramSocket`。
 
-### 参考规范
+## 参考规范
 
-- [RFC 768《用户数据报协议 (UDP)》](https://www.rfc-editor.org/rfc/rfc768.html)
-- [RFC 9293《传输控制协议 (TCP)》](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2)
-- [RFC 9114《HTTP/3》](https://www.rfc-editor.org/rfc/rfc9114.html#section-1.2)
+* [RFC 768《用户数据报协议 (UDP)》](https://www.rfc-editor.org/rfc/rfc768.html)
+* [RFC 9293《传输控制协议 (TCP)》](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2)
+* [RFC 9114《HTTP/3》](https://www.rfc-editor.org/rfc/rfc9114.html#section-1.2)
