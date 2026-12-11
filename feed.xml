@@ -5,7 +5,7 @@
     <link>https://xn--9myv52d.xn--udsye.art/</link>
     <description>编程、技术、笔记、艺术、生活、随笔</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 11 Dec 2026 16:04:03 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 18:03:08 GMT</lastBuildDate>
     <atom:link href="https://xn--9myv52d.xn--udsye.art/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://xn--9myv52d.xn--udsye.art/favicon/favicon-96x96.png</url>
@@ -15,10 +15,34 @@
       <height>96</height>
     </image>
     <item>
+      <title>💯Java依赖与打包指南</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFJava%E4%BE%9D%E8%B5%96%E4%B8%8E%E6%89%93%E5%8C%85%E6%8C%87%E5%8D%97.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFJava%E4%BE%9D%E8%B5%96%E4%B8%8E%E6%89%93%E5%8C%85%E6%8C%87%E5%8D%97.md</guid>
+      <pubDate>Fri, 11 Dec 2026 18:03:08 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>在 Java 工程开发中，代码复用、依赖管理与组件打包是构建可维护系统的基石。本文系统性地阐述 Java 类的调用机制、Maven 依赖治理核心原理、字节码编译与运行期加载机制，以及组件库与应用程序的标准化打包发布实践，帮助开发者建立规范的模块化工程思维。</description>
+    </item>
+    <item>
+      <title>Windows极客快捷键矩阵</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/Windows%E6%9E%81%E5%AE%A2%E5%BF%AB%E6%8D%B7%E9%94%AE%E7%9F%A9%E9%98%B5.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/Windows%E6%9E%81%E5%AE%A2%E5%BF%AB%E6%8D%B7%E9%94%AE%E7%9F%A9%E9%98%B5.md</guid>
+      <pubDate>Fri, 11 Dec 2026 18:03:08 GMT</pubDate>
+      <category>🗑️</category>
+      <description></description>
+    </item>
+    <item>
+      <title>💭英文短句摘录</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E6%96%87%E5%AD%97%E7%A9%BA%E9%97%B4/%F0%9F%92%AD%E8%8B%B1%E6%96%87%E7%9F%AD%E5%8F%A5%E6%91%98%E5%BD%95.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E6%96%87%E5%AD%97%E7%A9%BA%E9%97%B4/%F0%9F%92%AD%E8%8B%B1%E6%96%87%E7%9F%AD%E5%8F%A5%E6%91%98%E5%BD%95.md</guid>
+      <pubDate>Fri, 11 Dec 2026 17:49:27 GMT</pubDate>
+      <category>文字空间</category>
+      <description>:has(&gt; .qw-marker) {</description>
+    </item>
+    <item>
       <title>💯RESTful接口设计指南</title>
       <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%90%8E%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AFRESTful%E6%8E%A5%E5%8F%A3%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97.md</link>
       <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%90%8E%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AFRESTful%E6%8E%A5%E5%8F%A3%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97.md</guid>
-      <pubDate>Fri, 11 Dec 2026 16:04:03 GMT</pubDate>
+      <pubDate>Fri, 11 Dec 2026 16:08:10 GMT</pubDate>
       <category>后端空间</category>
       <description>前后端分离架构中，接口是前端与后端唯一的协作契约。RESTful 是一套基于 HTTP 协议标准语义的接口设计风格，核心目标只有一个：让接口路径可预测、操作意图清晰、前后端配合有章可循。</description>
     </item>
@@ -45,14 +69,6 @@
       <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
       <category>Geek空间</category>
       <description>如果把交付软件比作开一家移动咖啡摊：让用户自己先去下载安装 JDK 并配置 PATH，相当于把咖啡豆寄给顾客，让他自己买磨豆机和咖啡机；而轻量封装，则是直接递上一杯封装好的即饮咖啡——撕开封口（首次解压），立刻就能喝（双击秒开）。</description>
-    </item>
-    <item>
-      <title>Java依赖治理与Maven</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/Java%E4%BE%9D%E8%B5%96%E6%B2%BB%E7%90%86%E4%B8%8EMaven.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/Java%E4%BE%9D%E8%B5%96%E6%B2%BB%E7%90%86%E4%B8%8EMaven.md</guid>
-      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
-      <category>Geek空间</category>
-      <description>有绝对的关系，但 import 只是个“指路牌”，它绝对不是把代码搬过来的工具。</description>
     </item>
     <item>
       <title>JetBrains激活脚本与风险分析</title>
@@ -93,14 +109,6 @@
       <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
       <category>Geek空间</category>
       <description>我在PySide6里创作我的PyKuai时候遇到一个问题，这是一个很简单的脚本启动器，就是一个框子，里面去读取脚本文件夹里的脚本，且保存一个json到电脑里，保存您的收藏。</description>
-    </item>
-    <item>
-      <title>Windows极客快捷键矩阵</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/Windows%E6%9E%81%E5%AE%A2%E5%BF%AB%E6%8D%B7%E9%94%AE%E7%9F%A9%E9%98%B5.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/Windows%E6%9E%81%E5%AE%A2%E5%BF%AB%E6%8D%B7%E9%94%AE%E7%9F%A9%E9%98%B5.md</guid>
-      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
-      <category>Geek空间</category>
-      <description></description>
     </item>
     <item>
       <title>Windows软件自签名实战</title>
@@ -245,14 +253,6 @@
       <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
       <category>Geek空间</category>
       <description>在操作系统与软件工程领域，程序（Program）、进程（Process）与线程（Thread）是绕不开的三块基石。初学者常常把它们混为一谈，其实只要抓住操作系统设计里最核心的一条原则，三者的边界就会瞬间清晰：</description>
-    </item>
-    <item>
-      <title>💯系统路径、环境变量与正则</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E7%B3%BB%E7%BB%9F%E8%B7%AF%E5%BE%84%E3%80%81%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E4%B8%8E%E6%AD%A3%E5%88%99.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E7%B3%BB%E7%BB%9F%E8%B7%AF%E5%BE%84%E3%80%81%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E4%B8%8E%E6%AD%A3%E5%88%99.md</guid>
-      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
-      <category>Geek空间</category>
-      <description>在操作系统与软件开发中，文件路径用于唯一标识文件或目录在文件系统中的位置，按基准点不同分为绝对路径和相对路径：</description>
     </item>
   </channel>
 </rss>
