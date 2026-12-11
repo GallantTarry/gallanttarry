@@ -5,7 +5,7 @@
     <link>https://xn--9myv52d.xn--udsye.art/</link>
     <description>编程、技术、笔记、艺术、生活、随笔</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 11 Dec 2026 06:27:53 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 16:04:03 GMT</lastBuildDate>
     <atom:link href="https://xn--9myv52d.xn--udsye.art/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://xn--9myv52d.xn--udsye.art/favicon/favicon-96x96.png</url>
@@ -15,244 +15,244 @@
       <height>96</height>
     </image>
     <item>
-      <title>💯cookie</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%89%8D%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AFcookie.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%89%8D%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AFcookie.md</guid>
-      <pubDate>Fri, 11 Dec 2026 06:27:53 GMT</pubDate>
-      <category>前端空间</category>
-      <description>如果把互联网想象成一座庞大的会员制图书馆，许多听起来晦涩的网络技术概念瞬间就能豁然开朗。</description>
+      <title>💯RESTful接口设计指南</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%90%8E%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AFRESTful%E6%8E%A5%E5%8F%A3%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%90%8E%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AFRESTful%E6%8E%A5%E5%8F%A3%E8%AE%BE%E8%AE%A1%E6%8C%87%E5%8D%97.md</guid>
+      <pubDate>Fri, 11 Dec 2026 16:04:03 GMT</pubDate>
+      <category>后端空间</category>
+      <description>前后端分离架构中，接口是前端与后端唯一的协作契约。RESTful 是一套基于 HTTP 协议标准语义的接口设计风格，核心目标只有一个：让接口路径可预测、操作意图清晰、前后端配合有章可循。</description>
     </item>
     <item>
-      <title>💯编译型语言和解释型语言</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E7%BC%96%E8%AF%91%E5%9E%8B%E8%AF%AD%E8%A8%80%E5%92%8C%E8%A7%A3%E9%87%8A%E5%9E%8B%E8%AF%AD%E8%A8%80.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E7%BC%96%E8%AF%91%E5%9E%8B%E8%AF%AD%E8%A8%80%E5%92%8C%E8%A7%A3%E9%87%8A%E5%9E%8B%E8%AF%AD%E8%A8%80.md</guid>
-      <pubDate>Fri, 11 Dec 2026 02:41:04 GMT</pubDate>
+      <title>GitHub加速节点与反代</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/GitHub%E5%8A%A0%E9%80%9F%E8%8A%82%E7%82%B9%E4%B8%8E%E5%8F%8D%E4%BB%A3.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/GitHub%E5%8A%A0%E9%80%9F%E8%8A%82%E7%82%B9%E4%B8%8E%E5%8F%8D%E4%BB%A3.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
       <category>Geek空间</category>
-      <description>计算机的 CPU 其实非常“死板”，它根本看不懂人类写的英文代码，只认识由 0 和 1 组成的机器码。所以，无论你用什么高级编程语言写程序，最终都必须经过一道“翻译”工序，才能交给 CPU 去执行。</description>
+      <description>GitHub 加速节点背后的技术逻辑，以及一段属于国内开源圈的“赛博英雄传”。</description>
     </item>
     <item>
-      <title>🌍古代地中海与近东帝国史</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E6%96%87%E5%AD%97%E7%A9%BA%E9%97%B4/%F0%9F%8C%8D%E5%8F%A4%E4%BB%A3%E5%9C%B0%E4%B8%AD%E6%B5%B7%E4%B8%8E%E8%BF%91%E4%B8%9C%E5%B8%9D%E5%9B%BD%E5%8F%B2.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E6%96%87%E5%AD%97%E7%A9%BA%E9%97%B4/%F0%9F%8C%8D%E5%8F%A4%E4%BB%A3%E5%9C%B0%E4%B8%AD%E6%B5%B7%E4%B8%8E%E8%BF%91%E4%B8%9C%E5%B8%9D%E5%9B%BD%E5%8F%B2.md</guid>
-      <pubDate>Fri, 11 Dec 2026 02:35:37 GMT</pubDate>
-      <category>文字空间</category>
-      <description>从公元前 6 世纪波斯帝国横空出世，到公元 1—2 世纪古罗马将地中海化为帝国“内湖”并将版图推至极致，七百余年间的四次霸权接力，将伊朗高原、爱琴海、尼罗河谷、北非迦太基、耶路撒冷与意大利半岛编织成一座紧密咬合的古典世界。波斯、希腊与斯巴达、亚历山大希腊化王国、四千年古埃及与古罗…</description>
+      <title>IntelliJ IDEA 使用指南：常用快捷键、断点调试与设置同步</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/IntelliJ%20IDEA%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E5%B8%B8%E7%94%A8%E5%BF%AB%E6%8D%B7%E9%94%AE%E3%80%81%E6%96%AD%E7%82%B9%E8%B0%83%E8%AF%95%E4%B8%8E%E8%AE%BE%E7%BD%AE%E5%90%8C%E6%AD%A5.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/IntelliJ%20IDEA%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E5%B8%B8%E7%94%A8%E5%BF%AB%E6%8D%B7%E9%94%AE%E3%80%81%E6%96%AD%E7%82%B9%E8%B0%83%E8%AF%95%E4%B8%8E%E8%AE%BE%E7%BD%AE%E5%90%8C%E6%AD%A5.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>平时写代码，先记住三个入口：双击 Shift 找东西，Alt + Enter 看当前代码能怎么改，Shift + F9 启动调试。 快捷键记不清时，按 Ctrl + Shift + A，输入动作名就能执行。下面用一个“满 100 打九折”的小程序，把找代码、改代码和定位错误连起来…</description>
     </item>
     <item>
-      <title>Inno打包PySide6应用</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/Inno%E6%89%93%E5%8C%85PySide6%E5%BA%94%E7%94%A8.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/Inno%E6%89%93%E5%8C%85PySide6%E5%BA%94%E7%94%A8.md</guid>
-      <pubDate>Thu, 10 Dec 2026 08:29:47 GMT</pubDate>
-      <category>🗑️</category>
-      <description>那么java我们用package辅助wix进行打包安装，PySide6我建议用inno Setup进行安装打包操作，同样的是先在IDE里面编译成多文件，签名，然后利用工具进行封装安装包的操作，首先得站在巨人的肩膀上，下载Inno Setup 编译器 ，因为我英文不好，所以我下载的…</description>
+      <title>Java 桌面应用轻量封装与分发实战</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/Java%20%E6%A1%8C%E9%9D%A2%E5%BA%94%E7%94%A8%E8%BD%BB%E9%87%8F%E5%B0%81%E8%A3%85%E4%B8%8E%E5%88%86%E5%8F%91%E5%AE%9E%E6%88%98.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/Java%20%E6%A1%8C%E9%9D%A2%E5%BA%94%E7%94%A8%E8%BD%BB%E9%87%8F%E5%B0%81%E8%A3%85%E4%B8%8E%E5%88%86%E5%8F%91%E5%AE%9E%E6%88%98.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>如果把交付软件比作开一家移动咖啡摊：让用户自己先去下载安装 JDK 并配置 PATH，相当于把咖啡豆寄给顾客，让他自己买磨豆机和咖啡机；而轻量封装，则是直接递上一杯封装好的即饮咖啡——撕开封口（首次解压），立刻就能喝（双击秒开）。</description>
     </item>
     <item>
-      <title>JavaScript 压缩与 min.js 制作</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/JavaScript%20%E5%8E%8B%E7%BC%A9%E4%B8%8E%20min.js%20%E5%88%B6%E4%BD%9C.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/JavaScript%20%E5%8E%8B%E7%BC%A9%E4%B8%8E%20min.js%20%E5%88%B6%E4%BD%9C.md</guid>
-      <pubDate>Thu, 10 Dec 2026 08:29:47 GMT</pubDate>
-      <category>🗑️</category>
-      <description>制作 .min.js，就是把原始 JavaScript 交给压缩工具，生成体积更小的 JavaScript 文件。最直接的方法是使用 Terser：npx terser app.js --compress --mangle --output app.min.js。</description>
+      <title>Java依赖治理与Maven</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/Java%E4%BE%9D%E8%B5%96%E6%B2%BB%E7%90%86%E4%B8%8EMaven.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/Java%E4%BE%9D%E8%B5%96%E6%B2%BB%E7%90%86%E4%B8%8EMaven.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>有绝对的关系，但 import 只是个“指路牌”，它绝对不是把代码搬过来的工具。</description>
     </item>
     <item>
-      <title>WiX构建Java安装包签名</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/WiX%E6%9E%84%E5%BB%BAJava%E5%AE%89%E8%A3%85%E5%8C%85%E7%AD%BE%E5%90%8D.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/WiX%E6%9E%84%E5%BB%BAJava%E5%AE%89%E8%A3%85%E5%8C%85%E7%AD%BE%E5%90%8D.md</guid>
-      <pubDate>Thu, 10 Dec 2026 08:29:47 GMT</pubDate>
-      <category>🗑️</category>
-      <description>软件的最终不应是单一文件。因为单一文件不管是 Python 还是 Java，底层本质上都是做成一个自解压的壳子。比如我的 BlackHole 经常被火绒查杀，报错最经典的就是 pythonshell，这其实和用 RAR 打包成 exe 自解压命令去启动 jar 是同一个道理。这种…</description>
+      <title>JetBrains激活脚本与风险分析</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/JetBrains%E6%BF%80%E6%B4%BB%E8%84%9A%E6%9C%AC%E4%B8%8E%E9%A3%8E%E9%99%A9%E5%88%86%E6%9E%90.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/JetBrains%E6%BF%80%E6%B4%BB%E8%84%9A%E6%9C%AC%E4%B8%8E%E9%A3%8E%E9%99%A9%E5%88%86%E6%9E%90.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>如果没有激活点击软件右上角的帮助管理订阅移除许可证后重新替换激活码用激活码激活</description>
     </item>
     <item>
-      <title>域名部署与CDN加速避坑实战</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/%E5%9F%9F%E5%90%8D%E9%83%A8%E7%BD%B2%E4%B8%8ECDN%E5%8A%A0%E9%80%9F%E9%81%BF%E5%9D%91%E5%AE%9E%E6%88%98.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/%E5%9F%9F%E5%90%8D%E9%83%A8%E7%BD%B2%E4%B8%8ECDN%E5%8A%A0%E9%80%9F%E9%81%BF%E5%9D%91%E5%AE%9E%E6%88%98.md</guid>
-      <pubDate>Thu, 10 Dec 2026 08:29:47 GMT</pubDate>
-      <category>🗑️</category>
-      <description>那么比如我的主网址https://gallanttarry.github.io/TuKuai/</description>
+      <title>JSON数据交换协议详解</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/JSON%E6%95%B0%E6%8D%AE%E4%BA%A4%E6%8D%A2%E5%8D%8F%E8%AE%AE%E8%AF%A6%E8%A7%A3.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/JSON%E6%95%B0%E6%8D%AE%E4%BA%A4%E6%8D%A2%E5%8D%8F%E8%AE%AE%E8%AF%A6%E8%A7%A3.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>JSON(JavaScript Object Notation，JavaScript 对象简谱) 是一种基于文本的轻量级数据交换格式。虽然它最初源于 JavaScript 语言的字面量语法，但它本身是独立于语言的，目前几乎所有主流编程语言(Java、Python、C#、C++、G…</description>
+    </item>
+    <item>
+      <title>Markdown排版语法手册</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/Markdown%E6%8E%92%E7%89%88%E8%AF%AD%E6%B3%95%E6%89%8B%E5%86%8C.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/Markdown%E6%8E%92%E7%89%88%E8%AF%AD%E6%B3%95%E6%89%8B%E5%86%8C.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>在 Windows 系统下快速新建 Markdown(.md)文件有几种非常高效的方法，你可以根据当下的操作习惯来选择：</description>
+    </item>
+    <item>
+      <title>PS图片抠图去背与精准裁切</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/PS%E5%9B%BE%E7%89%87%E6%8A%A0%E5%9B%BE%E5%8E%BB%E8%83%8C%E4%B8%8E%E7%B2%BE%E5%87%86%E8%A3%81%E5%88%87.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/PS%E5%9B%BE%E7%89%87%E6%8A%A0%E5%9B%BE%E5%8E%BB%E8%83%8C%E4%B8%8E%E7%B2%BE%E5%87%86%E8%A3%81%E5%88%87.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>“抠出图标 ➔ 裁掉周围多余的空白 ➔ 缩放/输出成规定的精确尺寸”。</description>
+    </item>
+    <item>
+      <title>PySide6单文件封包排坑</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/PySide6%E5%8D%95%E6%96%87%E4%BB%B6%E5%B0%81%E5%8C%85%E6%8E%92%E5%9D%91.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/PySide6%E5%8D%95%E6%96%87%E4%BB%B6%E5%B0%81%E5%8C%85%E6%8E%92%E5%9D%91.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>我在PySide6里创作我的PyKuai时候遇到一个问题，这是一个很简单的脚本启动器，就是一个框子，里面去读取脚本文件夹里的脚本，且保存一个json到电脑里，保存您的收藏。</description>
+    </item>
+    <item>
+      <title>Windows极客快捷键矩阵</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/Windows%E6%9E%81%E5%AE%A2%E5%BF%AB%E6%8D%B7%E9%94%AE%E7%9F%A9%E9%98%B5.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/Windows%E6%9E%81%E5%AE%A2%E5%BF%AB%E6%8D%B7%E9%94%AE%E7%9F%A9%E9%98%B5.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description></description>
+    </item>
+    <item>
+      <title>Windows软件自签名实战</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/Windows%E8%BD%AF%E4%BB%B6%E8%87%AA%E7%AD%BE%E5%90%8D%E5%AE%9E%E6%88%98.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/Windows%E8%BD%AF%E4%BB%B6%E8%87%AA%E7%AD%BE%E5%90%8D%E5%AE%9E%E6%88%98.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>独立开发者打包的 .exe 软件常被杀毒软件(如火绒)误报拦截。在无预算购买商业证书的情况下，制作个人自签名证书(Self-Signed Certificate)是绕过静态扫描的极客方案。以下是精简后的证书制作与签名完整教程。</description>
+    </item>
+    <item>
+      <title>数据解压与霍夫曼编码原理解析</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%E6%95%B0%E6%8D%AE%E8%A7%A3%E5%8E%8B%E4%B8%8E%E9%9C%8D%E5%A4%AB%E6%9B%BC%E7%BC%96%E7%A0%81%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%E6%95%B0%E6%8D%AE%E8%A7%A3%E5%8E%8B%E4%B8%8E%E9%9C%8D%E5%A4%AB%E6%9B%BC%E7%BC%96%E7%A0%81%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>如果把网络传输或磁盘存储比作快递寄送，压缩就是把蓬松的羽绒服抽成真空袋并贴上简写标签；解压要做的，就是拆开密封袋、对照标签说明，让羽绒服分毫不差地恢复原状。</description>
+    </item>
+    <item>
+      <title>服务器算力本质与集群架构</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%AE%97%E5%8A%9B%E6%9C%AC%E8%B4%A8%E4%B8%8E%E9%9B%86%E7%BE%A4%E6%9E%B6%E6%9E%84.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%AE%97%E5%8A%9B%E6%9C%AC%E8%B4%A8%E4%B8%8E%E9%9B%86%E7%BE%A4%E6%9E%B6%E6%9E%84.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>简单来说，服务器 (Server) 就是一台专门为你或其他程序提供“服务”的 7×24 小时不间断运行的高性能电脑。</description>
+    </item>
+    <item>
+      <title>终端SSH连接WSL2实战</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%E7%BB%88%E7%AB%AFSSH%E8%BF%9E%E6%8E%A5WSL2%E5%AE%9E%E6%88%98.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%E7%BB%88%E7%AB%AFSSH%E8%BF%9E%E6%8E%A5WSL2%E5%AE%9E%E6%88%98.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>针对 WSL (Ubuntu) 环境，从零开始配置 SSH 并最终在 IntelliJ IDEA 中完成连接，主要分为“服务端配置”、“本地验证”和“IDE 接入”三个阶段。</description>
+    </item>
+    <item>
+      <title>🍊计算机科学先驱思想录</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%8D%8A%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6%E5%85%88%E9%A9%B1%E6%80%9D%E6%83%B3%E5%BD%95.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%8D%8A%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6%E5%85%88%E9%A9%B1%E6%80%9D%E6%83%B3%E5%BD%95.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>.csp-press,.csp-press {box-sizing:border-box}</description>
     </item>
     <item>
       <title>💯CPU与内存</title>
       <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFCPU%E4%B8%8E%E5%86%85%E5%AD%98.md</link>
       <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFCPU%E4%B8%8E%E5%86%85%E5%AD%98.md</guid>
-      <pubDate>Thu, 10 Dec 2026 07:04:15 GMT</pubDate>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
       <category>Geek空间</category>
       <description>写下一行 int c = a + b;，点击运行，屏幕瞬间输出结果。在这不到一毫秒的时间里，电脑内部究竟发生了什么？</description>
+    </item>
+    <item>
+      <title>💯DNS域名解析与污染防护原理解析</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFDNS%E5%9F%9F%E5%90%8D%E8%A7%A3%E6%9E%90%E4%B8%8E%E6%B1%A1%E6%9F%93%E9%98%B2%E6%8A%A4%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFDNS%E5%9F%9F%E5%90%8D%E8%A7%A3%E6%9E%90%E4%B8%8E%E6%B1%A1%E6%9F%93%E9%98%B2%E6%8A%A4%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>如果把访问网站比作给远方朋友寄信：IP 地址是精确到经纬度的门牌坐标，DNS 就是遍布全球的查号台网络；而 DNS 污染，就像是你在电话里大声问查号台“某某家住哪”，还没等远方的总台开口，旁边偷听的陌生人就冒充查号台、照着你刚喊出的问题抢先报出一个假地址——你一核对来电号码和所问…</description>
+    </item>
+    <item>
+      <title>💯Emoji字符编码机制解析</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFEmoji%E5%AD%97%E7%AC%A6%E7%BC%96%E7%A0%81%E6%9C%BA%E5%88%B6%E8%A7%A3%E6%9E%90.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFEmoji%E5%AD%97%E7%AC%A6%E7%BC%96%E7%A0%81%E6%9C%BA%E5%88%B6%E8%A7%A3%E6%9E%90.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>在聊天框里敲一个 👩‍🚀，屏幕上只站着一位宇航员。</description>
+    </item>
+    <item>
+      <title>💯Git和GitHub核心概念大串讲</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFgit%E5%92%8Cgithub%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E5%A4%A7%E4%B8%B2%E8%AE%B2.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFgit%E5%92%8Cgithub%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5%E5%A4%A7%E4%B8%B2%E8%AE%B2.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>Git 是运行在本地的分布式版本控制系统（底层本质是一个基于内容寻址的快照文件系统），而 GitHub 是基于 Git 构建的云端代码托管与协作平台——简单来说，Git 负责在本地记录“代码怎么变”，GitHub 负责在云端解决“多人怎么一起改”。</description>
+    </item>
+    <item>
+      <title>💯Linux内核与GNU全景</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFLinux%E5%86%85%E6%A0%B8%E4%B8%8EGNU%E5%85%A8%E6%99%AF.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFLinux%E5%86%85%E6%A0%B8%E4%B8%8EGNU%E5%85%A8%E6%99%AF.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>如果把构建与使用操作系统比作造车与开工厂，这几大核心角色的分工一目了然：</description>
+    </item>
+    <item>
+      <title>💯Ubuntu极简入门指南</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFUbuntu%20%E6%9E%81%E7%AE%80%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFUbuntu%20%E6%9E%81%E7%AE%80%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>Linux 命令看起来像密码，其实 90% 都是英语单词的缩写。看懂缩写原意，根本不用死记硬背。</description>
+    </item>
+    <item>
+      <title>💯Ubuntu下Vim使用完全指南</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFUbuntu%E4%B8%8BVim%E4%BD%BF%E7%94%A8%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFUbuntu%E4%B8%8BVim%E4%BD%BF%E7%94%A8%E5%AE%8C%E5%85%A8%E6%8C%87%E5%8D%97.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>部分新装 Ubuntu 默认只带了极简版的 vi（vim.tiny），会出现方向键变成 ABCD、退格键不好使、没有语法高亮等问题。建议先确保安装完整版 Vim：</description>
     </item>
     <item>
       <title>💯WSL2入门指南</title>
       <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFWSL2%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97.md</link>
       <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AFWSL2%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97.md</guid>
-      <pubDate>Thu, 10 Dec 2026 06:50:43 GMT</pubDate>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
       <category>Geek空间</category>
       <description>WSL 2（Windows Subsystem for Linux 2）让你无需双系统重启或重型虚拟机，就能在 Windows 里直接运行完整的 Linux 内核与开发工具。</description>
     </item>
     <item>
-      <title>💯从Form到Axios</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%89%8D%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E4%BB%8EForm%E5%88%B0Axios.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%89%8D%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E4%BB%8EForm%E5%88%B0Axios.md</guid>
-      <pubDate>Thu, 10 Dec 2026 06:50:43 GMT</pubDate>
-      <category>前端空间</category>
-      <description>理清前端网络请求只需记住一句话：AJAX 是“无刷新异步通信”的思想，XHR 和 Fetch 是浏览器原生实现，Axios 则是面向工程化的第三方封装库。</description>
+      <title>💯下载软件时，x86、x64、ARM64 该选哪个？</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E4%B8%8B%E8%BD%BD%E8%BD%AF%E4%BB%B6%E6%97%B6%EF%BC%8Cx86%E3%80%81x64%E3%80%81ARM64%20%E8%AF%A5%E9%80%89%E5%93%AA%E4%B8%AA%EF%BC%9F.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E4%B8%8B%E8%BD%BD%E8%BD%AF%E4%BB%B6%E6%97%B6%EF%BC%8Cx86%E3%80%81x64%E3%80%81ARM64%20%E8%AF%A5%E9%80%89%E5%93%AA%E4%B8%AA%EF%BC%9F.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>先看软件要在哪里运行，再选和那个系统架构相符的版本。 比如，拯救者 R9000P 搭载 AMD 锐龙 9 7945HX。在它的 64 位 Windows 桌面上装软件，选 win-x64；如果要把同一个工具装进这台电脑的 Ubuntu 子系统，就要选 Linux 版。</description>
     </item>
     <item>
-      <title>SEO搜索引擎优化原理解析</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/SEO%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E%E4%BC%98%E5%8C%96%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/SEO%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E%E4%BC%98%E5%8C%96%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90.md</guid>
-      <pubDate>Thu, 10 Dec 2026 06:50:43 GMT</pubDate>
-      <category>🗑️</category>
-      <description>如果把整个互联网比作一座超级图书馆，搜索引擎就是每天巡检书架的“图书管理员”。SEO 要做的，就是把你的网页贴上清晰准确的书名、目录与摘要标签——当读者来找相关主题的书时，管理员才能第一时间把你的页面推到最前面。</description>
+      <title>💯从TTY到现代Shell终端</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E4%BB%8ETTY%E5%88%B0%E7%8E%B0%E4%BB%A3Shell%E7%BB%88%E7%AB%AF.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E4%BB%8ETTY%E5%88%B0%E7%8E%B0%E4%BB%A3Shell%E7%BB%88%E7%AB%AF.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>在许多初学者的认知中，屏幕上弹出的那个黑框框、闪烁着光标等待敲代码的窗口，经常被笼统地叫做“终端”或“命令行”。而在 Windows 系统里，CMD、PowerShell、Git Bash、WSL 以及 Windows Terminal 更是让人眼花缭乱、傻傻分不清楚。</description>
     </item>
     <item>
-      <title>WebStorm 使用指南：核心能力、开箱配置与前端指令速查</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/WebStorm%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E6%A0%B8%E5%BF%83%E8%83%BD%E5%8A%9B%E3%80%81%E5%BC%80%E7%AE%B1%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%89%8D%E7%AB%AF%E6%8C%87%E4%BB%A4%E9%80%9F%E6%9F%A5.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/WebStorm%20%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97%EF%BC%9A%E6%A0%B8%E5%BF%83%E8%83%BD%E5%8A%9B%E3%80%81%E5%BC%80%E7%AE%B1%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%89%8D%E7%AB%AF%E6%8C%87%E4%BB%A4%E9%80%9F%E6%9F%A5.md</guid>
-      <pubDate>Thu, 10 Dec 2026 06:50:43 GMT</pubDate>
-      <category>🗑️</category>
-      <description>WebStorm 是 JetBrains 专为 JavaScript、TypeScript 与现代前端/全栈工程打造的集成开发环境（IDE）。它的核心价值在于全项目语义索引、跨文件安全重构，以及把规范校验、断点调试、单元测试、HTTP 联调和 Git 三向合并全部开箱集成在同一工…</description>
+      <title>💯从文字到字节</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E4%BB%8E%E6%96%87%E5%AD%97%E5%88%B0%E5%AD%97%E8%8A%82.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E4%BB%8E%E6%96%87%E5%AD%97%E5%88%B0%E5%AD%97%E8%8A%82.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>先看一道能把大多数初学者问懵的小题：</description>
     </item>
     <item>
-      <title>💯视频底层原理</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%89%8D%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E8%A7%86%E9%A2%91%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%89%8D%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E8%A7%86%E9%A2%91%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86.md</guid>
-      <pubDate>Thu, 10 Dec 2026 06:37:40 GMT</pubDate>
-      <category>前端空间</category>
-      <description>视频的本质，其实是“高速连续播放的静态图片 + 同步播放的声音”。</description>
+      <title>💯用Node.js建立一个测试后端</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E7%94%A8Node.js%E5%BB%BA%E7%AB%8B%E4%B8%80%E4%B8%AA%E6%B5%8B%E8%AF%95%E5%90%8E%E7%AB%AF.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E7%94%A8Node.js%E5%BB%BA%E7%AB%8B%E4%B8%80%E4%B8%AA%E6%B5%8B%E8%AF%95%E5%90%8E%E7%AB%AF.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>在编写前端网络层代码（例如将原生 fetch 的 GET、POST 请求与异常状态处理封装为通用工具函数）时，仅依靠静态数据往往难以完整检验真实的 HTTP 交互链路：请求头是否正确传递、JSON 载荷是否成功序列化、跨域响应头是否生效，以及服务端返回 4xx 客户端错误时调用方…</description>
     </item>
     <item>
-      <title>💯Node.js</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%90%8E%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AFNode.js.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%90%8E%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AFNode.js.md</guid>
-      <pubDate>Thu, 10 Dec 2026 06:09:16 GMT</pubDate>
-      <category>后端空间</category>
-      <description>很多人只知道 Node.js 很火，却不知道它的诞生源于一次非常接地气的“崩溃时刻”。</description>
-    </item>
-    <item>
-      <title>💯min.js和js</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%89%8D%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AFmin.js%E5%92%8Cjs.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%89%8D%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AFmin.js%E5%92%8Cjs.md</guid>
-      <pubDate>Thu, 10 Dec 2026 06:03:36 GMT</pubDate>
-      <category>前端空间</category>
-      <description>.js 和 .min.js 都属于 JavaScript 脚本文件（纯文本代码文件，在网页开发中作为前端静态资源），负责实现网页的交互逻辑，在网页中通常通过 HTML 的 &lt;script&gt; 标签加载并由浏览器执行。</description>
-    </item>
-    <item>
-      <title>Script 脚本制作与 jsDelivr CDN 分发</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/Script%E8%84%9A%E6%9C%AC%E5%88%B6%E4%BD%9C%E4%B8%8EjsDelivr-CDN%E5%88%86%E5%8F%91.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/Script%E8%84%9A%E6%9C%AC%E5%88%B6%E4%BD%9C%E4%B8%8EjsDelivr-CDN%E5%88%86%E5%8F%91.md</guid>
-      <pubDate>Thu, 10 Dec 2026 06:03:36 GMT</pubDate>
-      <category>🗑️</category>
-      <description>你说的服务叫 jsDelivr。常见流程是：编写 JavaScript → 保存为 .js 文件 → 按需打包、压缩 → 发布到 GitHub 公开仓库或 npm 公开包 → 在网页里用 &lt;script src=&quot;CDN地址&quot;&gt; 引用。通常不需要再把文件上传到 jsDelivr，…</description>
-    </item>
-    <item>
-      <title>💯fetch和POST</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%89%8D%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AFfetch%E5%92%8Cpost.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E5%89%8D%E7%AB%AF%E7%A9%BA%E9%97%B4/%F0%9F%92%AFfetch%E5%92%8Cpost.md</guid>
-      <pubDate>Thu, 10 Dec 2026 02:37:21 GMT</pubDate>
-      <category>前端空间</category>
-      <description>fetch 和 POST 不在同一个维度上。它们不是“二选一”的并列关系，而是“发送工具”与“请求方式”的配合关系。</description>
-    </item>
-    <item>
-      <title>ESM</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/ESM.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/ESM.md</guid>
-      <pubDate>Wed, 09 Dec 2026 01:48:49 GMT</pubDate>
-      <category>🗑️</category>
-      <description>ES 模块（ES Module，简称 ESM） 是 JavaScript 官方规定的“代码拆分与互相导入”的标准（ES 指 ECMAScript，即 JS 的官方语言标准）。</description>
-    </item>
-    <item>
-      <title>从一行代码到硬件脉动：计算机底层运行的五块拼图</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%BA%95%E5%B1%82%E8%BF%90%E8%A1%8C%E7%9A%84%E4%BA%94%E5%9D%97%E6%8B%BC%E5%9B%BE.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%BA%95%E5%B1%82%E8%BF%90%E8%A1%8C%E7%9A%84%E4%BA%94%E5%9D%97%E6%8B%BC%E5%9B%BE.md</guid>
-      <pubDate>Mon, 07 Dec 2026 06:55:57 GMT</pubDate>
-      <category>🗑️</category>
-      <description>敲下一行 int c = a + b;，或者在终端里运行一个程序，屏幕瞬间亮起字符——在这看似理所当然的一毫秒里，计算机内部其实串联起了一整套精密的底层工程。</description>
-    </item>
-    <item>
-      <title>💯WiX构建Java安装包</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/%F0%9F%92%AFWiX%E6%9E%84%E5%BB%BAJava%E5%AE%89%E8%A3%85%E5%8C%85.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/%F0%9F%92%AFWiX%E6%9E%84%E5%BB%BAJava%E5%AE%89%E8%A3%85%E5%8C%85.md</guid>
-      <pubDate>Sun, 06 Dec 2026 08:42:16 GMT</pubDate>
-      <category>🗑️</category>
-      <description>很多独立开发者在刚做出第一款桌面软件时，都有过强烈的“单文件执念”——无论是 Python 里的 PyInstaller -F，还是 Java 里用套壳工具或 WinRAR 自解压（SFX）把整个运行环境和 .jar 塞进一个单独的 .exe 里，觉得发给别人只有一个文件才叫“清…</description>
-    </item>
-    <item>
-      <title>🎞️影史百佳电影综合评分榜</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E6%96%87%E5%AD%97%E7%A9%BA%E9%97%B4/%F0%9F%8E%9E%EF%B8%8F%E5%BD%B1%E5%8F%B2%E7%99%BE%E4%BD%B3%E7%94%B5%E5%BD%B1%E7%BB%BC%E5%90%88%E8%AF%84%E5%88%86%E6%A6%9C.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E6%96%87%E5%AD%97%E7%A9%BA%E9%97%B4/%F0%9F%8E%9E%EF%B8%8F%E5%BD%B1%E5%8F%B2%E7%99%BE%E4%BD%B3%E7%94%B5%E5%BD%B1%E7%BB%BC%E5%90%88%E8%AF%84%E5%88%86%E6%A6%9C.md</guid>
-      <pubDate>Fri, 04 Dec 2026 02:44:46 GMT</pubDate>
-      <category>文字空间</category>
-      <description>由于 IMDb 采用 10 分制（精确至小数点后 1 位），Metacritic 采用 100 分制（整数 Metascore），直接相加会导致量纲失衡（M站权重被放大 10 倍）。因此，本榜先将 IMDb 评分线性标准化为百分制（$\text{IMDb} \times 10$）…</description>
-    </item>
-    <item>
-      <title>💯网线更换与DHCP租约分配机制</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E7%BD%91%E7%BB%9C%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E7%BD%91%E7%BA%BF%E6%9B%B4%E6%8D%A2%E4%B8%8EDHCP%E7%A7%9F%E7%BA%A6%E5%88%86%E9%85%8D%E6%9C%BA%E5%88%B6.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E7%BD%91%E7%BB%9C%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E7%BD%91%E7%BA%BF%E6%9B%B4%E6%8D%A2%E4%B8%8EDHCP%E7%A7%9F%E7%BA%A6%E5%88%86%E9%85%8D%E6%9C%BA%E5%88%B6.md</guid>
-      <pubDate>Fri, 27 Nov 2026 06:06:16 GMT</pubDate>
-      <category>网络空间</category>
-      <description>在日常网络排障中，流传着一句耳熟能详的经验法则：“仅仅更换一根网线，电脑的内网 IP 地址不会发生改变。”</description>
+      <title>💯程序进程与线程</title>
+      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E7%A8%8B%E5%BA%8F%E8%BF%9B%E7%A8%8B%E4%B8%8E%E7%BA%BF%E7%A8%8B.md</link>
+      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E7%A8%8B%E5%BA%8F%E8%BF%9B%E7%A8%8B%E4%B8%8E%E7%BA%BF%E7%A8%8B.md</guid>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
+      <category>Geek空间</category>
+      <description>在操作系统与软件工程领域，程序（Program）、进程（Process）与线程（Thread）是绕不开的三块基石。初学者常常把它们混为一谈，其实只要抓住操作系统设计里最核心的一条原则，三者的边界就会瞬间清晰：</description>
     </item>
     <item>
       <title>💯系统路径、环境变量与正则</title>
       <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E7%B3%BB%E7%BB%9F%E8%B7%AF%E5%BE%84%E3%80%81%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E4%B8%8E%E6%AD%A3%E5%88%99.md</link>
       <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/Geek%E7%A9%BA%E9%97%B4/%F0%9F%92%AF%E7%B3%BB%E7%BB%9F%E8%B7%AF%E5%BE%84%E3%80%81%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E4%B8%8E%E6%AD%A3%E5%88%99.md</guid>
-      <pubDate>Fri, 27 Nov 2026 03:44:39 GMT</pubDate>
+      <pubDate>Fri, 11 Dec 2026 11:21:09 GMT</pubDate>
       <category>Geek空间</category>
       <description>在操作系统与软件开发中，文件路径用于唯一标识文件或目录在文件系统中的位置，按基准点不同分为绝对路径和相对路径：</description>
-    </item>
-    <item>
-      <title>图解HTML三大核心标签与分工</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/%E5%9B%BE%E8%A7%A3HTML%E4%B8%89%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%A0%87%E7%AD%BE%E4%B8%8E%E5%88%86%E5%B7%A5.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/%E5%9B%BE%E8%A7%A3HTML%E4%B8%89%E5%A4%A7%E6%A0%B8%E5%BF%83%E6%A0%87%E7%AD%BE%E4%B8%8E%E5%88%86%E5%B7%A5.md</guid>
-      <pubDate>Fri, 27 Nov 2026 03:44:39 GMT</pubDate>
-      <category>🗑️</category>
-      <description>在网页制作和前端开发的世界里，&lt;script&gt;、&lt;style&gt; 和 &lt;link&gt; 是最基础、最核心的三大 HTML 标签。它们各司其职，分别负责控制网页的行为逻辑、外观样式以及外部资源的引入。</description>
-    </item>
-    <item>
-      <title>浏览器CORS跨域原理与排错指南</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/%E6%B5%8F%E8%A7%88%E5%99%A8CORS%E8%B7%A8%E5%9F%9F%E5%8E%9F%E7%90%86%E4%B8%8E%E6%8E%92%E9%94%99%E6%8C%87%E5%8D%97.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/%E6%B5%8F%E8%A7%88%E5%99%A8CORS%E8%B7%A8%E5%9F%9F%E5%8E%9F%E7%90%86%E4%B8%8E%E6%8E%92%E9%94%99%E6%8C%87%E5%8D%97.md</guid>
-      <pubDate>Fri, 27 Nov 2026 03:44:39 GMT</pubDate>
-      <category>🗑️</category>
-      <description>很多同学第一次遇到红色 CORS error 时，常常误以为是“服务器拒绝了我”——其实恰恰相反：往往是服务器已经正常处理并回复了 200 OK，但站在门口安检的“浏览器”发现响应头里没有放行条，于是把数据扣了下来。</description>
-    </item>
-    <item>
-      <title>💯HTTP超文本传输协议工作原理</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E7%BD%91%E7%BB%9C%E7%A9%BA%E9%97%B4/%F0%9F%92%AFHTTP%E8%B6%85%E6%96%87%E6%9C%AC%E4%BC%A0%E8%BE%93%E5%8D%8F%E8%AE%AE%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%E7%BD%91%E7%BB%9C%E7%A9%BA%E9%97%B4/%F0%9F%92%AFHTTP%E8%B6%85%E6%96%87%E6%9C%AC%E4%BC%A0%E8%BE%93%E5%8D%8F%E8%AE%AE%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86.md</guid>
-      <pubDate>Fri, 27 Nov 2026 02:05:20 GMT</pubDate>
-      <category>网络空间</category>
-      <description>每天坐在电脑前，你都在不知不觉中调用成百上千次 HTTP：</description>
-    </item>
-    <item>
-      <title>donut.c字符甜甜圈数学</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/donut.c%E5%AD%97%E7%AC%A6%E7%94%9C%E7%94%9C%E5%9C%88%E6%95%B0%E5%AD%A6.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/donut.c%E5%AD%97%E7%AC%A6%E7%94%9C%E7%94%9C%E5%9C%88%E6%95%B0%E5%AD%A6.md</guid>
-      <pubDate>Fri, 27 Nov 2026 02:05:20 GMT</pubDate>
-      <category>🗑️</category>
-      <description>2006 年，程序员 Andy Sloane(网名 a1k0n)写下了一段在编程界被称为“神级操作”的 C 语言代码。这段仅有几十行的代码，没有任何外部图形库(如 OpenGL 或 DirectX)依赖，却在黑框终端里渲染出了一个带有透视、光影和深度计算的 3D 旋转甜甜圈(To…</description>
-    </item>
-    <item>
-      <title>Let It Be</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/LetItBe.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/LetItBe.md</guid>
-      <pubDate>Fri, 27 Nov 2026 02:05:20 GMT</pubDate>
-      <category>🗑️</category>
-      <description>1969 年 1 月是披头士乐队十年历程中最寒冷、也最接近分崩离析的时刻。彼时他们正在推进名为《Get Back》（后定名《Let It Be》）的纪录片与回归现场录制计划：</description>
-    </item>
-    <item>
-      <title>MyWay</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/MyWay.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/MyWay.md</guid>
-      <pubDate>Fri, 27 Nov 2026 02:05:20 GMT</pubDate>
-      <category>🗑️</category>
-      <description>英文原话 (English Transcript):</description>
-    </item>
-    <item>
-      <title>小红莓Dreams</title>
-      <link>https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/%E5%B0%8F%E7%BA%A2%E8%8E%93Dreams.md</link>
-      <guid isPermaLink="true">https://xn--9myv52d.xn--udsye.art/#/%E6%B5%B7%E5%BA%95%E5%AE%9D%E8%97%8F/%F0%9F%97%91%EF%B8%8F/%E5%B0%8F%E7%BA%A2%E8%8E%93Dreams.md</guid>
-      <pubDate>Fri, 27 Nov 2026 02:05:20 GMT</pubDate>
-      <category>🗑️</category>
-      <description>1990 年前后，刚加入乐队不久的桃乐丝·奥瑞奥丹（Dolores O&apos;Riordan）年仅十八九岁。在爱尔兰西部小城利默里克（Limerick）湿润微凉的空气里，她写下了《Dreams》的歌词；而吉他手诺埃尔·霍根（Noel Hogan）则率先构思出整首歌极具推进感与空灵质感的…</description>
     </item>
   </channel>
 </rss>
